@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Jump Shots & Animations - NBA 2K26 Elite Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, #07070a 0%, #12131a 40%, #07070a 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 16px 20px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+    main { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+    .section {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .section h2 { color: #ffd700; margin-top: 0; }
+    .animation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .animation-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.2s ease;
+    }
+    .animation-card:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.25);
+      transform: translateY(-4px);
+    }
+    .animation-name { font-weight: 700; color: #ffd700; margin-bottom: 8px; }
+    .animation-desc { font-size: 0.9rem; opacity: 0.9; margin-bottom: 12px; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .stat-tag {
+      background: rgba(255, 215, 0, 0.12);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #ffd700;
+    }
+    .tip-box {
+      background: rgba(255, 215, 0, 0.08);
+      border-left: 4px solid #ffd700;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+    .tier-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .tier-s { background: rgba(255, 0, 0, 0.2); color: #ff6b6b; }
+    .tier-a { background: rgba(255, 215, 0, 0.2); color: #ffd700; }
+    .tier-b { background: rgba(100, 200, 255, 0.2); color: #64c8ff; }
+    footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Best Animations & Timing</h1>
+    <p>Jump shots, dribbles, dunks, and layups. Master release timing and cues.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html" style="border-bottom: 2px solid #ffd700;">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips & Tricks</a>
+    <a href="tier-lists.html">🏆 Tier Lists</a>
+    <a href="beginner.html">👶 Beginner Guide</a>
+    <a href="meta.html">🔥 Meta Updates</a>
+    <a href="community.html">🌎 Community</a>
+  </nav>
+
+  <main>
+    <div class="section">
+      <h2>🏀 Best Jump Shots (2K26)</h2>
+      <p>Release timing is crucial. These are the most consistent bases in the current meta.</p>
+      
+      <div class="animation-grid">
+        <div class="animation-card">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Base 98</div>
+          <div class="animation-desc">Fastest, most consistent release. Most players use this.</div>
+          <div class="stats">
+            <span class="stat-tag">Release Speed: Very Fast</span>
+            <span class="stat-tag">Consistency: 95%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Timing Cue:</strong> Release right when the hands go up to the shoulders. Visual cue = arms extend.
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Base 11</div>
+          <div class="animation-desc">Smooth, reliable. Great for midrange shots.</div>
+          <div class="stats">
+            <span class="stat-tag">Release Speed: Fast</span>
+            <span class="stat-tag">Consistency: 92%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Timing Cue:</strong> Watch the elbow. Release when elbows align with shoulders.
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-a">A-Tier</span>
+          <div class="animation-name">Base Vince Carter</div>
+          <div class="animation-desc">Smooth release, slightly slower but beautiful arc.</div>
+          <div class="stats">
+            <span class="stat-tag">Release Speed: Medium</span>
+            <span class="stat-tag">Consistency: 88%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Timing Cue:</strong> Peak of the shot happens at midway point. Release at the pause.
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-a">A-Tier</span>
+          <div class="animation-name">Base Steph Curry</div>
+          <div class="animation-desc">Quick release, high arc. Needs practice but rewarding.</div>
+          <div class="stats">
+            <span class="stat-tag">Release Speed: Very Fast</span>
+            <span class="stat-tag">Skill Cap: High</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Timing Cue:</strong> Look for the arm slightly bent at top. Release before full extension.
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-b">B-Tier</span>
+          <div class="animation-name">Base Kyrie Irving</div>
+          <div class="animation-desc">Mid-speed release. Good for off-the-dribble situations.</div>
+          <div class="stats">
+            <span class="stat-tag">Release Speed: Medium</span>
+            <span class="stat-tag">Consistency: 84%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Timing Cue:</strong> Watch the footwork. Release when feet are set.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎯 Dribble Move Combos</h2>
+      <p>Chain these moves together to break down defense and create space.</p>
+      
+      <div class="animation-grid">
+        <div class="animation-card">
+          <div class="animation-name">Size-Up → Crossover</div>
+          <div class="animation-desc">Freeze defender, then attack the open lane with pace.</div>
+          <div class="tip-box">
+            <strong>Setup:</strong> Right stick up → Right stick left/right
+            <br/><strong>Best for:</strong> Creating separation for shots
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <div class="animation-name">Hesitation → Speed Boost</div>
+          <div class="animation-desc">Quick hesitation to stop defender momentum, then explode past them.</div>
+          <div class="tip-box">
+            <strong>Setup:</strong> Right stick side → R2/RT sprint
+            <br/><strong>Best for:</strong> Beating closeouts
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <div class="animation-name">Behind-the-Back → Drive</div>
+          <div class="animation-desc">Protect ball while changing direction, then attack the lane.</div>
+          <div class="tip-box">
+            <strong>Setup:</strong> Right stick diagonal → Sprint to lane
+            <br/><strong>Best for:</strong> High-traffic areas
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <div class="animation-name">Spin Move → Pull-Up</div>
+          <div class="animation-desc">Spin away from defender and get clean looks mid or three.</div>
+          <div class="tip-box">
+            <strong>Setup:</strong> Right stick in circle motion → Release shot
+            <br/><strong>Best for:</strong> Mid-range scorers
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <div class="animation-name">Ankle Breaker → Floater</div>
+          <div class="animation-desc">Pro-level move combo to break ankles and score through contact.</div>
+          <div class="tip-box">
+            <strong>Setup:</strong> Right stick quick left/right → L2/LT floater
+            <br/><strong>Best for:</strong> Finals and clutch moments
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🏀 Dunk Packages</h2>
+      <p>Finishing animations matter. These packages are the most explosive and consistent.</p>
+      
+      <div class="animation-grid">
+        <div class="animation-card">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Zion Williamson Package</div>
+          <div class="animation-desc">Explosive, fast, and powerful. Elite dunker energy.</div>
+          <div class="stats">
+            <span class="stat-tag">Speed: Very Fast</span>
+            <span class="stat-tag">Consistency: 95%</span>
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">LeBron James Package</div>
+          <div class="animation-desc">Smooth, authoritative dunks. Works in traffic.</div>
+          <div class="stats">
+            <span class="stat-tag">Power: Maximum</span>
+            <span class="stat-tag">Contact Finishes: 92%</span>
+          </div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-a">A-Tier</span>
+          <div class="animation-name">Luka Doncic Package</div>
+          <div class="animation-desc">Dependable and controlled. Good for big men.</div>
+          <div class="stats">
+            <span class="stat-tag">Reliability: High</span>
+            <span class="stat-tag">Style: Smooth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🪜 Layup Styles</h2>
+      <p>Don't sleep on layup packages. They matter in the paint.</p>
+      
+      <div class="animation-grid">
+        <div class="animation-card">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Kyrie Irving Layups</div>
+          <div class="animation-desc">Floating, quick, and hard to contest. Master of layups.</div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-a">A-Tier</span>
+          <div class="animation-name">Derrick Rose Layups</div>
+          <div class="animation-desc">Fast, athletic finishes through contact.</div>
+        </div>
+
+        <div class="animation-card">
+          <span class="tier-badge tier-a">A-Tier</span>
+          <div class="animation-name">Jokic Layups</div>
+          <div class="animation-desc">Crafty low-post finishes. Great footwork animations.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎓 Pro Tips for Animations</h2>
+      <ul>
+        <li><strong>Green Releases:</strong> Learn the animation timing. Greens are game-changers. Practice in Myleague first.</li>
+        <li><strong>Meter Off:</strong> Turn off the shot meter in settings to focus on visual cues instead of meter timing.</li>
+        <li><strong>Combo Stacking:</strong> Use quick dribble moves before shooting for better looks and shot boost.</li>
+        <li><strong>Fatigue Matters:</strong> Tired players miss more. Manage stamina throughout the game.</li>
+        <li><strong>Defender Placement:</strong> Even elite animations miss when defenders are glued to you. Create space first.</li>
+        <li><strong>Game Speed:</strong> Practice shot timing at different game speeds. Hall of Fame plays differently than Pro.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>📚 Animations Database</h2>
+      <p>Complete database of dribble moves, dunks, jump shots with grades and recommended builds. Filter by category.</p>
+      
+      <div style="margin-bottom: 20px;">
+        <select id="animation-filter" onchange="filterAnimations()" style="padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); color: #f2ece4; border: 1px solid rgba(255, 215, 0, 0.18);">
+          <option value="all">All Animations</option>
+          <option value="jump-shots">Jump Shots</option>
+          <option value="dribbles">Dribble Moves</option>
+          <option value="dunks">Dunks</option>
+          <option value="layups">Layups</option>
+        </select>
+      </div>
+
+      <div id="animations-database">
+        <!-- Jump Shots -->
+        <div class="animation-card" data-category="jump-shots">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Base 98</div>
+          <div class="animation-desc">Fastest, most consistent release. Most players use this.</div>
+          <div class="stats">
+            <span class="stat-tag">Grade: 98/100</span>
+            <span class="stat-tag">Release Speed: Very Fast</span>
+            <span class="stat-tag">Consistency: 95%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Recommended Builds:</strong> Pure Sharpshooter SG, 3-Ball Initiator PG
+            <br/><strong>Attribute Requirements:</strong> 3PT 85+, SPD 80+
+          </div>
+        </div>
+
+        <div class="animation-card" data-category="jump-shots">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Base 11</div>
+          <div class="animation-desc">Smooth, reliable. Great for midrange shots.</div>
+          <div class="stats">
+            <span class="stat-tag">Grade: 96/100</span>
+            <span class="stat-tag">Release Speed: Fast</span>
+            <span class="stat-tag">Consistency: 92%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Recommended Builds:</strong> Three-Level Scorer SF, Inside-Out Forward PF
+            <br/><strong>Attribute Requirements:</strong> MID 85+, 3PT 75+
+          </div>
+        </div>
+
+        <!-- Dribble Moves -->
+        <div class="animation-card" data-category="dribbles">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Size-Up → Crossover</div>
+          <div class="animation-desc">Freeze defender, then attack the open lane with pace.</div>
+          <div class="stats">
+            <span class="stat-tag">Grade: 97/100</span>
+            <span class="stat-tag">Difficulty: Medium</span>
+            <span class="stat-tag">Success Rate: 88%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Recommended Builds:</strong> Slashing Point PG, Two-Way Scorer SG
+            <br/><strong>Attribute Requirements:</strong> BHD 85+, SPD 88+
+          </div>
+        </div>
+
+        <div class="animation-card" data-category="dribbles">
+          <span class="tier-badge tier-a">A-Tier</span>
+          <div class="animation-name">Hesitation → Speed Boost</div>
+          <div class="animation-desc">Quick hesitation to stop defender momentum, then explode past them.</div>
+          <div class="stats">
+            <span class="stat-tag">Grade: 92/100</span>
+            <span class="stat-tag">Difficulty: Easy</span>
+            <span class="stat-tag">Success Rate: 92%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Recommended Builds:</strong> Two-Way Facilitator PG, Versatile Big C
+            <br/><strong>Attribute Requirements:</strong> SPD 85+, ACC 82+
+          </div>
+        </div>
+
+        <!-- Dunks -->
+        <div class="animation-card" data-category="dunks">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Zion Williamson Package</div>
+          <div class="animation-desc">Explosive, fast, and powerful. Elite dunker energy.</div>
+          <div class="stats">
+            <span class="stat-tag">Grade: 98/100</span>
+            <span class="stat-tag">Power: Maximum</span>
+            <span class="stat-tag">Consistency: 95%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Recommended Builds:</strong> Paint Beast C, Stretch Five PF
+            <br/><strong>Attribute Requirements:</strong> VER 90+, STR 88+, SPD 75+
+          </div>
+        </div>
+
+        <div class="animation-card" data-category="dunks">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">LeBron James Package</div>
+          <div class="animation-desc">Smooth, authoritative dunks. Works in traffic.</div>
+          <div class="stats">
+            <span class="stat-tag">Grade: 96/100</span>
+            <span class="stat-tag">Power: Maximum</span>
+            <span class="stat-tag">Contact Finishes: 92%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Recommended Builds:</strong> Three-Level Scorer SF, Inside-Out Forward PF
+            <br/><strong>Attribute Requirements:</strong> VER 85+, STR 85+, SPD 78+
+          </div>
+        </div>
+
+        <!-- Layups -->
+        <div class="animation-card" data-category="layups">
+          <span class="tier-badge tier-s">S-Tier</span>
+          <div class="animation-name">Kyrie Irving Layups</div>
+          <div class="animation-desc">Floating, quick, and hard to contest. Master of layups.</div>
+          <div class="stats">
+            <span class="stat-tag">Grade: 97/100</span>
+            <span class="stat-tag">Floaters: Excellent</span>
+            <span class="stat-tag">Contact Finishes: 94%</span>
+          </div>
+          <div class="tip-box">
+            <strong>💡 Recommended Builds:</strong> Slashing Point PG, Two-Way Scorer SG
+            <br/><strong>Attribute Requirements:</strong> LAY 88+, SPD 85+, VER 80+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function filterAnimations() {
+      const filter = document.getElementById('animation-filter').value;
+      const cards = document.querySelectorAll('#animations-database .animation-card');
+      
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

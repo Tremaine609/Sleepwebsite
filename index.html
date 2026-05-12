@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBA 2K26 Elite Hub - Builds, Badges & Strategies</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    main {
+      padding: 2rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 45, 45, 0.08));
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: var(--radius-large);
+      padding: 3rem 2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent 70%);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+      color: var(--text-secondary);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: var(--radius-large);
+      padding: 2rem;
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text-primary);
+      display: block;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+    .card:nth-child(4) { animation-delay: 0.4s; }
+    .card:nth-child(5) { animation-delay: 0.5s; }
+    .card:nth-child(6) { animation-delay: 0.6s; }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      margin: 0 0 0.75rem;
+      color: var(--color-primary);
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .featured-section {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: var(--radius-large);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .featured-section h2 {
+      color: var(--color-primary);
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .grind-item {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 45, 45, 0.02));
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: var(--radius-medium);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all var(--transition-normal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grind-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    .grind-item:hover {
+      transform: translateX(6px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .build-info {
+      position: relative;
+      z-index: 1;
+    }
+
+    .build-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .build-position {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .build-meta {
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 215, 0, 0.1);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-medium);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      border: 1px solid;
+      transition: all var(--transition-normal);
+    }
+
+    .tier-badge:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .tier-s {
+      background: rgba(255, 45, 45, 0.15);
+      color: #ff6b6b;
+      border-color: rgba(255, 45, 45, 0.4);
+    }
+
+    .tier-a {
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--color-primary);
+      border-color: rgba(255, 215, 0, 0.4);
+    }
+
+    .tier-b {
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--color-accent);
+      border-color: rgba(0, 212, 255, 0.4);
+    }
+
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+
+      .grind-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .build-meta {
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏀 NBA 2K26 Elite Hub</h1>
+    <p>Master builds, badges, grinding, and dominate MyCareer.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🛠️ Builds</a>
+    <a href="grinding.html">💰 Grinding</a>
+    <a href="tier-lists.html">⭐ Tier Lists</a>
+    <a href="tips.html">📚 Tips</a>
+    <a href="quiz.html">❓ Quiz</a>
+  </nav>
+
+  <main>
+    <div class="hero fade-in">
+      <h2>Welcome to 2K26 Elite Hub</h2>
+      <p>Everything you need to dominate MyCareer: top builds, grinding techniques, tier lists, and pro strategies. Level up your game today.</p>
+    </div>
+
+    <section class="section-grid">
+      <a href="builds.html" class="card">
+        <div class="card-icon">🛠️</div>
+        <h3>Builds</h3>
+        <p>Explore meta builds, archetypes, and custom loadouts to dominate every position.</p>
+      </a>
+
+      <a href="grinding.html" class="card">
+        <div class="card-icon">💰</div>
+        <h3>Grinding Guide</h3>
+        <p>Fastest VC methods, daily challenges, and F2P strategies to rank up quick.</p>
+      </a>
+
+      <a href="tips.html" class="card">
+        <div class="card-icon">📚</div>
+        <h3>Pro Tips</h3>
+        <p>Master gameplay mechanics, defensive strategies, and offensive combos.</p>
+      </a>
+
+      <a href="tier-lists.html" class="card">
+        <div class="card-icon">⭐</div>
+        <h3>Tier Lists</h3>
+        <p>Ranked tier lists of builds, badges, animations, and playstyles.</p>
+      </a>
+
+      <a href="quiz.html" class="card">
+        <div class="card-icon">❓</div>
+        <h3>2K26 Quiz</h3>
+        <p>Test your knowledge and learn hidden tips about MyCareer mechanics.</p>
+      </a>
+
+      <a href="settings.html" class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Settings</h3>
+        <p>Customize your experience and adjust game settings optimizations.</p>
+      </a>
+    </section>
+
+    <section class="featured-section fade-in">
+      <h2>🔥 Featured: Best Builds This Season</h2>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">Play Shot (2-Way 3-Level Facilitator)</div>
+          <div class="build-position">PG — Best Perimeter Build</div>
+        </div>
+        <div class="build-meta">S + TIER</div>
+      </div>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">Inside-Out Big (Paint Defender)</div>
+          <div class="build-position">C — Most Dominant</div>
+        </div>
+        <div class="build-meta">S + TIER</div>
+      </div>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">Slasher (2-Way Slashing Playmaker)</div>
+          <div class="build-position">SG/SF — All-Around Elite</div>
+        </div>
+        <div class="build-meta">S TIER</div>
+      </div>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">All-Around Forward (2-Way 3-Level Shot Creator)</div>
+          <div class="build-position">SF/PF — Versatile</div>
+        </div>
+        <div class="build-meta">A + TIER</div>
+      </div>
+    </section>
+
+    <section class="featured-section fade-in">
+      <h2>⚡ Quick Start Guide</h2>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">Step 1: Choose Your Build</div>
+          <div class="build-position">Start with a meta build that fits your playstyle</div>
+        </div>
+      </div>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">Step 2: Grind VC & Level Up</div>
+          <div class="build-position">Complete grinding guide for fastest earnings</div>
+        </div>
+      </div>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">Step 3: Unlock Badges</div>
+          <div class="build-position">Apply tier-list ranked badges for maximum impact</div>
+        </div>
+      </div>
+
+      <div class="grind-item">
+        <div class="build-info">
+          <div class="build-name">Step 4: Master Pro Tips</div>
+          <div class="build-position">Learn defensive and offensive strategies</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub | Master Your Game 🏀</p>
+  </footer>
+</body>
+</html>
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #111;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    /* Light mode styles */
+    body.light-mode {
+      background: linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 40%, #f5f5f5 100%);
+      color: #333;
+    }
+    body.light-mode header {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #333;
+    }
+    body.light-mode nav {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+    body.light-mode nav a {
+      color: #333;
+    }
+    body.light-mode nav a:hover {
+      background: #f0f0f0;
+      border-bottom: 2px solid #ffd700;
+    }
+    body.light-mode .hero,
+    body.light-mode .featured-section,
+    body.light-mode .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      color: #333;
+    }
+    body.light-mode .card h3 {
+      color: #ffd700;
+    }
+    body.light-mode .build-card {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+    }
+    body.light-mode footer {
+      background: #f5f5f5;
+      border-top: 1px solid #ddd;
+      color: #666;
+    }
+    /* Accessibility styles */
+    body.large-text {
+      font-size: 1.2em;
+    }
+    body.large-text h1 { font-size: 3rem; }
+    body.large-text h2 { font-size: 2rem; }
+    body.large-text h3 { font-size: 1.5rem; }
+    body.colorblind-mode .tier-s { background: linear-gradient(135deg, #4a90e2, #357abd); }
+    body.colorblind-mode .tier-a { background: linear-gradient(135deg, #7ed321, #5ba000); }
+    body.colorblind-mode .tier-b { background: linear-gradient(135deg, #f5a623, #d88c00); }
+
+    /* Enhanced animations */
+    main {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .section-grid .card {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .section-grid .card:nth-child(1) { animation-delay: 0.1s; }
+    .section-grid .card:nth-child(2) { animation-delay: 0.2s; }
+    .section-grid .card:nth-child(3) { animation-delay: 0.3s; }
+    .section-grid .card:nth-child(4) { animation-delay: 0.4s; }
+    .section-grid .card:nth-child(5) { animation-delay: 0.5s; }
+    .section-grid .card:nth-child(6) { animation-delay: 0.6s; }
+    .section-grid .card:nth-child(7) { animation-delay: 0.7s; }
+    .section-grid .card:nth-child(8) { animation-delay: 0.8s; }
+
+    .featured-section {
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .hero {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .card-icon {
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .build-card {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏀 NBA 2K26 Elite Hub</h1>
+    <p>Master builds, badges, and strategies to dominate every game mode</p>
+    <button id="theme-toggle" class="theme-toggle">🌙 Dark Mode</button>
+    <div class="accessibility-controls" style="position: absolute; top: 20px; right: 120px; display: flex; gap: 10px;">
+      <button id="font-toggle" class="theme-toggle" style="font-size: 0.8rem; padding: 6px 12px;">A+</button>
+      <button id="colorblind-toggle" class="theme-toggle" style="font-size: 0.8rem; padding: 6px 12px;">🎨</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips & Tricks</a>
+    <a href="tier-lists.html">🏆 Tier Lists</a>
+    <a href="beginner.html">👶 Beginner Guide</a>
+    <a href="meta.html">🔥 Meta Updates</a>
+    <a href="community.html">🌎 Community</a>
+    <a href="user-settings.html">⚙️ User Settings</a>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <h2>Welcome to NBA 2K26 Elite Hub</h2>
+      <p>Your complete guide to builds, badges, animations, and strategies. Whether you're dominating in Park, climbing ranks in Rec, or building the perfect MyPlayer—we've got the meta builds and expert tips to help you ball out.</p>
+    </div>
+
+    <div class="featured-section">
+      <h2>🔥 Meta Right Now (Season 3)</h2>
+      <p>These builds are dominating the courts. Updated weekly.</p>
+      <div class="build-card">
+        <div>
+          <div class="build-name">3-Ball Guard</div>
+          <div class="build-position">Point Guard / Shooting Guard</div>
+          <span class="tier-badge tier-s">S-Tier</span>
+        </div>
+        <div class="build-meta">95 3PT | 88 SPD</div>
+      </div>
+      <div class="build-card">
+        <div>
+          <div class="build-name">Two-Way Slasher</div>
+          <div class="build-position">Small Forward / Power Forward</div>
+          <span class="tier-badge tier-s">S-Tier</span>
+        </div>
+        <div class="build-meta">92 ATH | 85 DEF</div>
+      </div>
+      <div class="build-card">
+        <div>
+          <div class="build-name">Paint Beast</div>
+          <div class="build-position">Center</div>
+          <span class="tier-badge tier-a">A-Tier</span>
+        </div>
+        <div class="build-meta">99 STR | 95 REB</div>
+      </div>
+    </div>
+
+    <div class="section-grid">
+      <a href="builds.html" class="card">
+        <div class="card-icon">🧬</div>
+        <h3>Best Builds</h3>
+        <p>Meta builds by position. Beginners to pros. Get the best attributes and badge combos.</p>
+      </a>
+
+      <a href="animations.html" class="card">
+        <div class="card-icon">🎮</div>
+        <h3>Animations Guide</h3>
+        <p>Best jump shots with release timing. Dribble combos, dunks, and layup styles.</p>
+      </a>
+
+      <a href="badges.html" class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Badge System</h3>
+        <p>Tier lists, best badges per position, grinding tips, and core badge strategies.</p>
+      </a>
+
+      <a href="game-modes.html" class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Game Modes</h3>
+        <p>Park, Rec, Pro-Am, MyCareer, MyTeam. Best builds and strategies for each mode.</p>
+      </a>
+
+      <a href="tips.html" class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Tips & Tricks</h3>
+        <p>Shooting, dribbling, defense, and IQ improvement. Level up your game fast.</p>
+      </a>
+
+      <a href="tier-lists.html" class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Tier Lists</h3>
+        <p>Best builds, badges, and animations ranked S to B tier. What's actually worth it.</p>
+      </a>
+
+      <a href="beginner.html" class="card">
+        <div class="card-icon">👶</div>
+        <h3>Beginner Guide</h3>
+        <p>New to 2K26? Start here. Easy builds, basic controls, and mistakes to avoid.</p>
+      </a>
+
+      <a href="meta.html" class="card">
+        <div class="card-icon">🔥</div>
+        <h3>Meta & Updates</h3>
+        <p>Patch notes explained. Buffs, nerfs, and what's best right now.</p>
+      </a>
+
+      <a href="community.html" class="card">
+        <div class="card-icon">🌎</div>
+        <h3>Community</h3>
+        <p>User builds, ratings, and trending setups. Learn from the best.</p>
+      </a>
+    </div>
+
+    <div class="featured-section">
+      <h2>📊 Latest Updates</h2>
+      <div class="build-card">
+        <div>
+          <strong>Season 3 Patch Notes</strong>
+          <p style="margin: 4px 0 0; opacity: 0.8; font-size: 0.9rem;">5 Badge buffs, 3 Position changes, Guard builds nerfed</p>
+        </div>
+        <div style="color: #ffd700; font-weight: 700;">New</div>
+      </div>
+      <div class="build-card">
+        <div>
+          <strong>3-Point Meta Shift</strong>
+          <p style="margin: 4px 0 0; opacity: 0.8; font-size: 0.9rem;">Find Base 98 is now the most consistent release in the game</p>
+        </div>
+        <div style="color: #ffd700; font-weight: 700;">Hot</div>
+      </div>
+      <div class="build-card">
+        <div>
+          <strong>Paint Beast Dominance</strong>
+          <p style="margin: 4px 0 0; opacity: 0.8; font-size: 0.9rem;">Centers are back. Strength builds are S-tier again</p>
+        </div>
+        <div style="color: #ffd700; font-weight: 700;">Hot</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div style="margin-bottom: 20px;">
+      <h3 style="color: #ffd700; margin-bottom: 10px;">📧 Stay Updated</h3>
+      <p>Get weekly meta updates, patch notes, and exclusive build insights delivered to your inbox.</p>
+      <div style="display: flex; gap: 10px; max-width: 400px; margin: 0 auto;">
+        <input type="email" placeholder="Enter your email" style="flex: 1; padding: 10px; border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #f2ece4;">
+        <button style="padding: 10px 20px; background: #ffd700; color: #111; border: none; border-radius: 8px; cursor: pointer; font-weight: 700;">Subscribe</button>
+      </div>
+    </div>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const fontToggle = document.getElementById('font-toggle');
+    const colorblindToggle = document.getElementById('colorblind-toggle');
+    const body = document.body;
+
+    // Check for saved theme preference or default to dark
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+      body.classList.add('light-mode');
+      themeToggle.textContent = '☀️ Light Mode';
+    } else {
+      themeToggle.textContent = '🌙 Dark Mode';
+    }
+
+    // Check for accessibility preferences
+    const largeText = localStorage.getItem('large-text') === 'true';
+    const colorblind = localStorage.getItem('colorblind') === 'true';
+    
+    if (largeText) {
+      body.classList.add('large-text');
+      fontToggle.textContent = 'A-';
+    }
+    if (colorblind) {
+      body.classList.add('colorblind-mode');
+      colorblindToggle.textContent = '⚪';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', theme);
+      themeToggle.textContent = theme === 'light' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+
+    fontToggle.addEventListener('click', () => {
+      body.classList.toggle('large-text');
+      const isLarge = body.classList.contains('large-text');
+      localStorage.setItem('large-text', isLarge);
+      fontToggle.textContent = isLarge ? 'A-' : 'A+';
+    });
+
+    colorblindToggle.addEventListener('click', () => {
+      body.classList.toggle('colorblind-mode');
+      const isColorblind = body.classList.contains('colorblind-mode');
+      localStorage.setItem('colorblind', isColorblind);
+      colorblindToggle.textContent = isColorblind ? '⚪' : '🎨';
+    });
+  </script>
+</body>
+</html>

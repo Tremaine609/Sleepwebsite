@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defense-Specific Guides - NBA 2K26 Elite Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, #07070a 0%, #12131a 40%, #07070a 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 12px 14px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+    main { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+    section + section { margin-top: 40px; }
+    h2 { color: #ffd700; font-size: 1.8rem; margin-bottom: 16px; border-bottom: 2px solid rgba(255, 215, 0, 0.3); padding-bottom: 12px; }
+    h3 { color: #ffd700; font-size: 1.2rem; margin-bottom: 12px; }
+    .card {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+    .card:hover { border-color: rgba(255, 215, 0, 0.35); background: rgba(12, 9, 25, 0.98); }
+    .tip {
+      background: rgba(255, 215, 0, 0.08);
+      border-left: 4px solid #ffd700;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .builds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .build-card {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.3s ease;
+    }
+    .build-card:hover { border-color: rgba(255, 215, 0, 0.4); background: rgba(255, 215, 0, 0.12); }
+    .build-name { color: #ffd700; font-weight: 700; margin-bottom: 8px; }
+    .build-stat { font-size: 0.9rem; margin: 4px 0; }
+    .comparison-table {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .comparison-table th {
+      background: rgba(255, 215, 0, 0.12);
+      color: #ffd700;
+      padding: 12px;
+      text-align: left;
+      border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+      font-weight: 700;
+    }
+    .comparison-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    }
+    .scenario { margin: 12px 0; padding: 12px; background: rgba(255, 255, 255, 0.06); border-radius: 8px; }
+    .do { color: #4caf50; font-weight: 600; }
+    .dont { color: #ff6b6b; font-weight: 600; }
+    .badge-tier {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.15);
+      color: #ffd700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin: 0 4px 4px 0;
+    }
+    footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Defense-Specific Guides</h1>
+    <p>Master defensive mechanics and lock down your opponent.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="grinding.html">💰 Grinding</a>
+    <a href="quiz.html">🎯 Quiz</a>
+  </nav>
+
+  <main>
+    <!-- Guard Dribblers Section -->
+    <section>
+      <h2>🏀 Guarding Elite Ball Handlers</h2>
+      
+      <div class="card">
+        <h3>Quick Release Dribble Combos</h3>
+        <p>Elite guards abuse speed boosters and quick combos. Here's how to shut them down:</p>
+        <div class="tip">
+          <strong>Key Principle:</strong> Don't reach with X. Reaching depletes stamina AND gets scored on. Play conservative.
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Play on-ball with R1 (right hand), forcing them into tight patterns</div>
+          <div class="dont">✗ DON'T: Spam X (reach). Gets you scored on 90% of the time</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Mirror their movement. When they crossover right, shift your weight right</div>
+          <div class="dont">✗ DON'T: React late. Positioning > reaction speed</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Use L2 to play tight once they commit. Limits their options</div>
+          <div class="dont">✗ DON'T: Overcommit early. They'll pull a 3 and drain it</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Specific Combo Defense</h3>
+        <div class="comparison-table">
+          <table>
+            <tr>
+              <th>Combo Type</th>
+              <th>Defense Strategy</th>
+              <th>Key Badge</th>
+            </tr>
+            <tr>
+              <td>Crossover → Speed Boost</td>
+              <td>Play tight on crossover, force into sideline, use R1 to hold them</td>
+              <td>Interceptor</td>
+            </tr>
+            <tr>
+              <td>Hesitation → Pull-Up</td>
+              <td>Play at distance, contest BEFORE hesitation completes. Don't foul</td>
+              <td>Defensive Leader</td>
+            </tr>
+            <tr>
+              <td>Behind-Back → Slash</td>
+              <td>Play help defense, force pass option. Never body them right after</td>
+              <td>Steals /Perimeter Lock</td>
+            </tr>
+            <tr>
+              <td>Ankle Breaker Combo</td>
+              <td>Widen your stance, don't react to the break. Play straight up</td>
+              <td>Ankle Breaker Stopper</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Steal Timing Windows</h3>
+        <p>Steals are high-risk/high-reward. Here's when to go for it:</p>
+        <div class="tip">
+          <strong>Best Steal Moments:</strong> End of crossover, at top of hesitation, right after pull-up initiation, during dribble moves
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Steal when they're in recovery frames (no fast break opportunity for them)</div>
+          <div class="dont">✗ DON'T: Steal on fast break. You'll foul and it's an and-1</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Use Interceptor badge to trigger steals automatically on certain moves</div>
+          <div class="dont">✗ DON'T: Spam steal button. Stamina dies, you leave helpless rotations</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wing & Perimeter Defense -->
+    <section>
+      <h2>🛡️ Perimeter & Wing Defense</h2>
+      
+      <div class="card">
+        <h3>Defending Off-Ball Shooters</h3>
+        <p>The deadliest opponent is one actively getting open. Stop it before it starts:</p>
+        <div class="tip">
+          <strong>Core Strategy:</strong> Maintain line-of-sight between shooter and ball. If you can see both, you're in position.
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Use L1 to play on-ball defense tighter, preventing screens from being effective</div>
+          <div class="dont">✗ DON'T: Follow them everywhere. Screens will destroy you. Play smart</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Contest EARLY before they catch. Arriving early beats all catch timing</div>
+          <div class="dont">✗ DON'T: Contest after catch. They'll pull the trigger immediately</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Play off-ball if they're cold. Sag to help, leave them a bit</div>
+          <div class="dont">✗ DON'T: Play tight on a hot shooter. They'll abuse your stamina</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Screen Defense Mechanics</h3>
+        <p>Screens are the #1 reason open 3s happen. Defend them perfectly:</p>
+        <div class="tip">
+          <strong>Three Options per Screen:</strong> (1) Fight over top, (2) Go around back, or (3) Switch assignment
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Fight OVER screens when defender is catching catch-and-shoot. Prevents open shot</div>
+          <div class="dont">✗ DON'T: Go under screens vs shooters. Automatic 3</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Switch screens when attacking team has bigger mismatch (PG on C)</div>
+          <div class="dont">✗ DON'T: Get stuck in traffic. Communicate switches with team</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Use L1 to fight through screens and maintain on-ball pressure</div>
+          <div class="dont">✗ DON'T: Let screen setters get comfortable. Body them lightly</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Contested Shot Formula</h3>
+        <p>Your contest degree matters enormously. Here's the formula:</p>
+        <div class="comparison-table">
+          <table>
+            <tr>
+              <th>Distance from Shooter</th>
+              <th>Stamina Required</th>
+              <th>Penalty Applied</th>
+            </tr>
+            <tr>
+              <td>Close (Tight contest)</td>
+              <td>High stamina drain</td>
+              <td>-20 to -25% shot accuracy</td>
+            </tr>
+            <tr>
+              <td>Medium (Normal contest)</td>
+              <td>Medium stamina drain</td>
+              <td>-10 to -15% shot accuracy</td>
+            </tr>
+            <tr>
+              <td>Far (Loose contest)</td>
+              <td>Low stamina drain</td>
+              <td>-5% or no penalty</td>
+            </tr>
+            <tr>
+              <td>No contest (open)</td>
+              <td>None</td>
+              <td>+15 to +30% shot accuracy</td>
+            </tr>
+          </table>
+        </div>
+        <div class="tip">
+          <strong>Timing Impact:</strong> Contest during their shot animation, not before. Button press timing > setup position
+        </div>
+      </div>
+    </section>
+
+    <!-- Paint & Physical Defense -->
+    <section>
+      <h2>🛠️ Paint & Physical Defense</h2>
+      
+      <div class="card">
+        <h3>Defending Slashers at the Rim</h3>
+        <p>Slashers abuse speed. Here's how to contain them:</p>
+        <div class="scenario">
+          <div class="do">✓ DO: Play help defense early. Block their path to the paint before they commit</div>
+          <div class="dont">✗ DON'T: Let them gather momentum. By then you've lost</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Use R1 to slide sideways, forcing them into the defense</div>
+          <div class="dont">✗ DON'T: Jump early. They'll blow by you and get 2 easy</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Maintain body position. Being IN THEIR WAY is 50% of defense</div>
+          <div class="dont">✗ DON'T: Reach with O. Fouls are worse than points</div>
+        </div>
+        <div class="tips">
+          <strong>Badge Setup:</strong> Use Interceptor + Defensive Leader on slasher-stopping builds
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pick & Roll Defense</h3>
+        <p>Most efficient play in basketball. Need a system:</p>
+        <div class="tip">
+          <strong>Three Pick & Roll Coverages:</strong> (1) Show & slide, (2) Drop, (3) Blitz/Trap
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Show & Slide (most effective) - show on roll man, slide back to shooter</div>
+          <div class="dont">✗ DON'T: Get too aggressive at screen. They'll dump to roller for easy bucket</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Drop (against elite shooters) - let PG/SG shoot, protect roll man</div>
+          <div class="dont">✗ DON'T: Drop too deep. Space closes too much</div>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Blitz (rare) - only if they're inefficient or forced rotation</div>
+          <div class="dont">✗  DON'T: Blitz every PnR. Gives them 4v3 advantage consistently</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Rebounding Positioning</h3>
+        <p>Defense doesn't end when shooter releases. Box out!</p>
+        <div class="tip">
+          <strong>Box Out Rule:</strong> Get between your man and basket BEFORE shot goes up
+        </div>
+        <div class="scenario">
+          <div class="do">✓ DO: Press L2 to hold box out position. Stand your ground</div>
+          <div class="dont">✗ DON'T: Follow the ball with your eyes. Dead man walking</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Defensive Builds -->
+    <section>
+      <h2>🎯 Best Defensive Builds in 2K26</h2>
+      
+      <div class="builds-grid">
+        <div class="build-card">
+          <div class="build-name">🔒 Wings Lock (SF)</div>
+          <div class="build-stat">DEF: 96 | SPD: 86 | PHY: 88</div>
+          <div class="build-stat">FIT: All-around wings lock</div>
+          <div class="build-stat">BEST VS: Slashing wings, pull-up shooters</div>
+          <div class="badge-tier">S-Tier</div>
+        </div>
+
+        <div class="build-card">
+          <div class="build-name">🛡️ Defensive Point Guard (PG)</div>
+          <div class="build-stat">DEF: 96 | SPD: 86 | HND: 88</div>
+          <div class="build-stat">FIT: 1v1 perimeter lockdown</div>
+          <div class="build-stat">BEST VS: Ball handlers, guard dribbles</div>
+          <div class="badge-tier">A-Tier</div>
+        </div>
+
+        <div class="build-card">
+          <div class="build-name">🚫 Rim Protector (C)</div>
+          <div class="build-stat">DEF: 94 | REB: 92 | STR: 90</div>
+          <div class="build-stat">FIT: Paint anchor, shot blocking</div>
+          <div class="build-stat">BEST VS: Slashers, dunkers, paint scorers</div>
+          <div class="badge-tier">S-Tier</div>
+        </div>
+
+        <div class="build-card">
+          <div class="build-name">🤐 Defensive Leader (PG)</div>
+          <div class="build-stat">DEF: 90 | HND: 92 | SPD: 85</div>
+          <div class="build-stat">FIT: Defensive facilitator, team defense</div>
+          <div class="build-stat">BEST VS: All PG matchups, weak side help</div>
+          <div class="badge-tier">A-Tier</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Why These Builds Dominate Defensively</h3>
+        <ul>
+          <li><strong>Wings Lock:</strong> 96 DEF + Size + Speed = Can guard 1-5. Switchable on everything</li>
+          <li><strong>Rim Protector:</strong> Elite shot blocking + paint control. No lobs possible</li>
+          <li><strong>Defensive Point Guard:</strong> Perimeter specialist + ball control. Best 1v1 on guards</li>
+          <li><strong>Defensive Leader:</strong> Balanced defender + floor general. Leadership badges amplify team D</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Key Defensive Badges -->
+    <section>
+      <h2>🏆 Essential Defensive Badges</h2>
+      
+      <div class="card">
+        <h3>Must-Have Defensive Badges (S-Tier)</h3>
+        <div class="tip">
+          <strong>Defensive Leader:</strong> +5 DEF to teammate (entire team improves). Activate this first.
+        </div>
+        <div class="tip">
+          <strong>Interceptor:</strong> Automatic steals on certain moves. Gets you free turnovers.
+        </div>
+        <div class="tip">
+          <strong>Perimeter Lock:</strong> Forces missed perimeter shots. +10% to off-ball effectiveness.
+        </div>
+        <div class="tip">
+          <strong>Gold Clamps:</strong> Speed boosts require 25% more stamina to defend against. Slows attackers.
+        </div>
+        <div class="tip">
+          <strong>Rim Protector:</strong> +3 block rating + reduced dunk success near rim. Non-negotiable for centers.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Position-Specific Recommendations</h3>
+        <div class="comparison-table">
+          <table>
+            <tr>
+              <th>Position</th>
+              <th>Priority Badge 1</th>
+              <th>Priority Badge 2</th>
+              <th>Priority Badge 3</th>
+            </tr>
+            <tr>
+              <td>PG/SG</td>
+              <td>Interceptor</td>
+              <td>Gold Clamps</td>
+              <td>Defensive Leader</td>
+            </tr>
+            <tr>
+              <td>SF/PF</td>
+              <td>Perimeter Lock</td>
+              <td>Defensive Leader</td>
+              <td>Interceptor</td>
+            </tr>
+            <tr>
+              <td>C</td>
+              <td>Rim Protector</td>
+              <td>Defensive Leader</td>
+              <td>Gold Clamps</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advanced Concepts -->
+    <section>
+      <h2>⚡ Advanced Defensive Concepts</h2>
+      
+      <div class="card">
+        <h3>Weak Side Help Rotations</h3>
+        <p>Individual defense stats matter less than team rotations. Here's the formula:</p>
+        <div class="scenario">
+          <div class="do">✓ Rotation #1 (Most Common):</div>
+          <p style="margin: 8px 0 0 0;">1. PG defends PG on-ball<br>2. SG sags to help against penetration<br>3. SF stays tight on SF<br>4. PF provides low weak-side help<br>5. C anchors paint</p>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ Read & React:</div>
+          <p style="margin: 8px 0 0 0;">Don't predict next move. Watch their feet and body language. Rotate after they commit, not before.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Stamina Management on Defense</h3>
+        <p>Defense is more stamina-intensive than offense. Budget it wisely:</p>
+        <div class="comparison-table">
+          <table>
+            <tr>
+              <th>Activity</th>
+              <th>Stamina Cost</th>
+              <th>Recovery Time</th>
+            </tr>
+            <tr>
+              <td>Reaching (X button)</td>
+              <td>Very High</td>
+              <td>8-10 seconds</td>
+            </tr>
+            <tr>
+              <td>Sprinting side-to-side</td>
+              <td>High</td>
+              <td>5-7 seconds</td>
+            </tr>
+            <tr>
+              <td>Box out (L2)</td>
+              <td>Medium</td>
+              <td>3-4 seconds</td>
+            </tr>
+            <tr>
+              <td>Playing tight (L1)</td>
+              <td>Low</td>
+              <td>1-2 seconds</td>
+            </tr>
+          </table>
+        </div>
+        <div class="tip">
+          <strong>Golden Rule:</strong> Never reach when low on stamina. You'll get blown by instantly.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Playing Against the Meta</h3>
+        <p>Defensive strategy changes based on opponent build:</p>
+        <div class="scenario">
+          <div class="do">✓ vs Pure Sharpshooter:</div>
+          <p style="margin: 8px 0 0 0;">Play OFF-BALL 5-6 feet away. Let them shoot. Closer = they pull trigger/pull right by you</p>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ vs Slasher/Athlete:</div>
+          <p style="margin: 8px 0 0 0;">Play tight ON-BALL. Use body. Corner them into help defense coming</p>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ vs Two-Way Player:</div>
+          <p style="margin: 8px 0 0 0;">Mix tactics. Play tight on catches, sag on dribbles. Stay unpredictable</p>
+        </div>
+        <div class="scenario">
+          <div class="do">✓ vs Ball Handler (PG):</div>
+          <p style="margin: 8px 0 0 0;">Intercept passes. Use Interceptor badge. Force their teammates to score</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA.</p>
+  </footer>
+</body>
+</html>

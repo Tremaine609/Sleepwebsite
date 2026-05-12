@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Updates & Patch Notes - NBA 2K26 Elite Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, #07070a 0%, #12131a 40%, #07070a 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 16px 20px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+    main { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+    .section {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .section h2 { color: #ffd700; margin-top: 0; }
+    .update-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: all 0.2s ease;
+    }
+    .update-card:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.25);
+    }
+    .update-title { font-weight: 700; color: #ffd700; margin-bottom: 8px; font-size: 1.1rem; }
+    .update-date { font-size: 0.9rem; opacity: 0.7; margin-bottom: 12px; }
+    .badge-new { display: inline-block; background: rgba(76, 175, 80, 0.2); color: #4caf50; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-right: 8px; }
+    .badge-buff { display: inline-block; background: rgba(76, 175, 80, 0.2); color: #4caf50; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-right: 8px; }
+    .badge-nerf { display: inline-block; background: rgba(244, 67, 54, 0.2); color: #f44336; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-right: 8px; }
+    .change-list {
+      margin: 12px 0;
+      padding-left: 20px;
+    }
+    .change-list li { margin-bottom: 8px; line-height: 1.5; }
+    .meta-tracker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .meta-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .meta-rank { font-weight: 700; color: #ffd700; font-size: 1.3rem; margin-bottom: 8px; }
+    .meta-name { font-weight: 600; }
+    .meta-usage { font-size: 0.85rem; opacity: 0.8; margin-top: 8px; }
+    footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔥 Meta Updates</h1>
+    <p>Patch notes explained. Buffs, nerfs, and what's best right now.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips & Tricks</a>
+    <a href="tier-lists.html">🏆 Tier Lists</a>
+    <a href="beginner.html">👶 Beginner Guide</a>
+    <a href="meta.html" style="border-bottom: 2px solid #ffd700;">🔥 Meta Updates</a>
+    <a href="community.html">🌎 Community</a>
+  </nav>
+
+  <main>
+    <div class="section">
+      <h2>📊 Current Meta Snapshot (Season 3)</h2>
+      <p>What's dominating right now. Auto-updated weekly.</p>
+      
+      <div class="meta-tracker">
+        <div class="meta-item">
+          <div class="meta-rank">#1</div>
+          <div class="meta-name">3-Ball Guard</div>
+          <div class="meta-usage">Usage: 34% | Winrate: 52%</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-rank">#2</div>
+          <div class="meta-name">Paint Beast</div>
+          <div class="meta-usage">Usage: 28% | Winrate: 49%</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-rank">#3</div>
+          <div class="meta-name">Two-Way Slasher</div>
+          <div class="meta-usage">Usage: 22% | Winrate: 48%</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-rank">#4</div>
+          <div class="meta-name">Stretch Five</div>
+          <div class="meta-usage">Usage: 18% | Winrate: 47%</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-rank">#5</div>
+          <div class="meta-name">Playmaker Point</div>
+          <div class="meta-usage">Usage: 15% | Winrate: 46%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📰 Latest Patch Notes</h2>
+
+      <div class="update-card">
+        <div class="update-title">Season 3 Patch 3.05 <span class="badge-new">NEW</span></div>
+        <div class="update-date">May 5, 2026</div>
+        <p>Major balance changes focused on guards. Shooter builds buffed significantly.</p>
+        
+        <h3 style="color: #f8e9a1; margin-top: 16px;">Buffs (What Got Better)</h3>
+        <ul class="change-list">
+          <li><span class="badge-buff">BUFF</span> Catch & Shoot - 3PT boost increased from +3% to +8%</li>
+          <li><span class="badge-buff">BUFF</span> Quick First Step - Speed boost explosion increased by 15%</li>
+          <li><span class="badge-buff">BUFF</span> Steady Shooter - Shot meter difficulty reduced 20%</li>
+        </ul>
+
+        <h3 style="color: #f8e9a1; margin-top: 16px;">Nerfs (What Got Worse)</h3>
+        <ul class="change-list">
+          <li><span class="badge-nerf">NERF</span> Guard Defense - Perimeter defense slightly reduced for guards</li>
+          <li><span class="badge-nerf">NERF</span> Speed Boost - Stamina drain increased for abuse prevention</li>
+        </ul>
+
+        <h3 style="color: #f8e9a1; margin-top: 16px;">What This Means</h3>
+        <p>Shooters are now top tier. If you create a guard this season, go for shooting builds. Paint beasts are still strong but shooters have reclaimed the meta.</p>
+      </div>
+
+      <div class="update-card">
+        <div class="update-title">Season 3 Patch 3.04</div>
+        <div class="update-date">April 28, 2026</div>
+        <p>Minor tweaks to animation speeds and badge interactions.</p>
+        
+        <ul class="change-list">
+          <li><span class="badge-buff">BUFF</span> Base 98 Release - Added 2% consistency</li>
+          <li><span class="badge-buff">BUFF</span> Contact Finishing - +3 to finishing with contact</li>
+          <li><span class="badge-nerf">NERF</span> Chase Down Block - Reduced effectiveness vs driving guards</li>
+        </ul>
+      </div>
+
+      <div class="update-card">
+        <div class="update-title">Season 3 Patch 3.03</div>
+        <div class="update-date">April 21, 2026</div>
+        <p>Badge system rebalancing. Some core badges adjusted.</p>
+        
+        <ul class="change-list">
+          <li><span class="badge-buff">BUFF</span> Dribble Gawd - Ball handling improved across all dribble packages</li>
+          <li><span class="badge-buff">BUFF</span> Space Creator - Separation boost increased 12%</li>
+          <li><span class="badge-nerf">NERF</span> Gold Poster - Contact dunk success reduced slightly for balance</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔍 What Changed & Why It Matters</h2>
+      
+      <h3 style="color: #ffd700;">The 3-Point Meta</h3>
+      <p>With Catch & Shoot buffed to +8%, shooting builds are broken again. Expect more shooters in Park/Rec. If you haven't tried a shooting guard, now's the time. Screen assist is the meta. Get open and shoot.</p>
+
+      <h3 style="color: #ffd700;">Quick First Step Impact</h3>
+      <p>Guard drives just got faster. Expect more aggressive attacking. Defense needs to adapt. Play tighter on-ball against guards with this badge.</p>
+
+      <h3 style="color: #ffd700;">Paint Beast Still Strong</h3>
+      <p>Contact finishing buff means centers are still viable. Paint presence matters. Stretch fives are meta for spacing, but paint beasts still dominate in 1v1 matchups inside.</p>
+
+      <h3 style="color: #ffd700;">Defensive Adjustments</h3>
+      <p>Guard defense got nerfed, meaning guards are weaker defenders now. This could affect two-way builds. Specialists (shooters or playmakers) might be better than balanced two-ways this season.</p>
+    </div>
+
+    <div class="section">
+      <h2>📊 Seasonal Changes (S1 → S2 → S3)</h2>
+      
+      <h3 style="color: #ffd700;">Season 1 Meta</h3>
+      <p>Paint beasts and centers dominated. Strength was king. Shooters struggled.</p>
+
+      <h3 style="color: #ffd700;">Season 2 Meta</h3>
+      <p>Shift toward balanced two-ways. Defensive meta. Everyone wanted defensive capabilities.</p>
+
+      <h3 style="color: #ffd700;">Season 3 Meta (Current)</h3>
+      <p>Extreme shift to shooters. Catch & Shoot buff broke the meta again. Specialist builds better than balanced ones.</p>
+
+      <h3 style="color: #ffd700;">Lesson</h3>
+      <p>Meta shifts every season. The winning builds change. Build diversity is key. Have a shooter, a slasher, and a big man ready.</p>
+    </div>
+
+    <div class="section">
+      <h2>🎯 How to Stay Competitive</h2>
+      <ul>
+        <li><strong>Read the Patch Notes:</strong> Understand what changed. Think about how it affects you.</li>
+        <li><strong>Adapt Your Playstyle:</strong> If your build got nerfed, adjust. If it got buffed, exploit it.</li>
+        <li><strong>Have Multiple Builds:</strong> When meta shifts, switch to your strong build for that season.</li>
+        <li><strong>Watch Top Streamers:</strong> They figure out the new meta fastest. Learn from them.</li>
+        <li><strong>Test New Strategies:</strong> Try things that seem broken. Some new strats emerge after patches.</li>
+        <li><strong>Don't Get Attached:</strong> Your favorite build might get nerfed. Be flexible.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🔮 Predicted Next Patch (Speculation)</h2>
+      <p><strong>Note:</strong> This is not official. Just analysis based on trends.</p>
+      <p>If shooters stay broken, expect a nerf to Catch & Shoot or Steady Shooter. 2K usually balances extremes. Playmakers might get a buff to maintain viability. Paint beasts might get minor tweaks but probably stay A-tier.</p>
+    </div>
+
+    <div class="section">
+      <h2>📅 Patch Schedule</h2>
+      <p>2K typically releases patches:</p>
+      <ul>
+        <li><strong>Weekly Hot Fixes:</strong> Minor balance changes, bug fixes</li>
+        <li><strong>Bi-Weekly Major Patches:</strong> Significant balance, new content</li>
+        <li><strong>Seasonal Overhauls:</strong> Huge changes every 6-8 weeks with new season</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA. All rights reserved.</p>
+  </footer>
+</body>
+</html>

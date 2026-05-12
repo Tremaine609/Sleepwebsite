@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Settings - NBA 2K26 Elite Hub</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    * { box-sizing: border-box; }
+    
+    :root {
+      --primary-color: #ffd700;
+      --secondary-color: #552583;
+      --bg-color: #0a0a0a;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, var(--bg-color) 0%, #12131a 40%, var(--bg-color) 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+      transition: background 0.3s ease;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    header p { margin: 0; opacity: 0.9; }
+
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.85rem;
+      position: sticky;
+      top: 120px;
+      z-index: 999;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 12px 14px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+
+    main {
+      padding: 32px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .settings-container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 32px;
+    }
+
+    .sidebar {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 200px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 24px;
+    }
+
+    .sidebar-title {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sidebar-item {
+      display: block;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      color: #f8e9a1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(255, 215, 0, 0.12);
+      border-left-color: var(--primary-color);
+    }
+
+    .sidebar-item.active {
+      background: rgba(255, 215, 0, 0.18);
+      border-left-color: var(--primary-color);
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    .content-section {
+      display: none;
+    }
+
+    .content-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .section-card h2 {
+      color: var(--primary-color);
+      margin-top: 0;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+
+    .section-card h3 {
+      color: #f8e9a1;
+      font-size: 1.2rem;
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #ffd700;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f2ece4;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      background: rgba(255, 215, 0, 0.05);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    button, .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), #d4af37);
+      color: #111;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 215, 0, 0.12);
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 215, 0, 0.18);
+    }
+
+    .btn-danger {
+      background: rgba(188, 73, 81, 0.2);
+      color: #f3c5c9;
+      border: 1px solid rgba(188, 73, 81, 0.4);
+    }
+
+    .btn-danger:hover {
+      background: rgba(188, 73, 81, 0.3);
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      border: 1px solid rgba(255, 215, 0, 0.18);
+    }
+
+    .switch.active {
+      background: rgba(76, 175, 80, 0.3);
+      border-color: var(--primary-color);
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      transition: left 0.3s ease;
+    }
+
+    .switch.active::after {
+      left: 27px;
+      background: var(--primary-color);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .stat-card {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #f8e9a1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-avatar {
+      font-size: 4rem;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .build-list {
+      margin-top: 20px;
+    }
+
+    .build-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .build-info h4 {
+      margin: 0 0 4px;
+      color: #ffd700;
+    }
+
+    .build-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .build-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge-tier {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #f8e9a1;
+    }
+
+    .success-msg {
+      background: rgba(76, 175, 80, 0.2);
+      border: 1px solid rgba(76, 175, 80, 0.4);
+      color: #c8e6c9;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      margin: 12px 0;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    }
+
+    .shared-build {
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .shared-build-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .shared-build-title {
+      font-weight: 700;
+      color: #ffd700;
+    }
+
+    .shared-build-author {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .shared-build-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+
+    @media (max-width: 768px) {
+      .settings-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+      }
+      .sidebar-section {
+        flex-shrink: 0;
+        min-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚙️ User Settings</h1>
+    <p>Customize your profile, build collection, stats, and preferences</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="user-settings.html">⚙️ Settings</a>
+    <a href="grinding.html">💰 Grinding</a>
+    <a href="settings.html">🎮 Game Settings</a>
+  </nav>
+
+  <main>
+    <div class="settings-container">
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Account</div>
+          <a class="sidebar-item active" onclick="switchSection('profile')">👤 Profile</a>
+          <a class="sidebar-item" onclick="switchSection('account')">🔐 Account Info</a>
+          <a class="sidebar-item" onclick="switchSection('privacy')">🔒 Privacy</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Preferences</div>
+          <a class="sidebar-item" onclick="switchSection('theme')">🎨 Theme & UI</a>
+          <a class="sidebar-item" onclick="switchSection('notifications')">🔔 Notifications</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Gameplay</div>
+          <a class="sidebar-item" onclick="switchSection('myplayer')">🏀 MyPlayer Builder</a>
+          <a class="sidebar-item" onclick="switchSection('stats')">📊 Stats & Progress</a>
+          <a class="sidebar-item" onclick="switchSection('builds')">🏗️ My Builds</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Community</div>
+          <a class="sidebar-item" onclick="switchSection('shared')">📤 Shared Builds</a>
+          <a class="sidebar-item" onclick="switchSection('data')">💾 Import/Export</a>
+        </div>
+      </aside>
+
+      <!-- CONTENT SECTIONS -->
+      <div class="content">
+        <!-- PROFILE SECTION -->
+        <section id="profile" class="content-section active">
+          <div class="section-card">
+            <h2>👤 Your Profile</h2>
+            <div class="profile-avatar" id="avatarDisplay">🏀</div>
+            <div class="form-group">
+              <label>Profile Avatar (Emoji)</label>
+              <input type="text" id="avatarInput" maxlength="2" placeholder="🏀">
+            </div>
+            <div class="form-group">
+              <label>Display Name</label>
+              <input type="text" id="displayNameInput" placeholder="Your gaming name">
+            </div>
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea id="bioInput" placeholder="Tell us about your playstyle..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Favorite Team</label>
+              <select id="favoriteTeamSelect">
+                <option>Lakers</option>
+                <option>Celtics</option>
+                <option>Warriors</option>
+                <option>Heat</option>
+                <option>Nets</option>
+                <option>Suns</option>
+              </select>
+            </div>
+            <div class="button-group">
+              <button class="btn btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNT SECTION -->
+        <section id="account" class="content-section">
+          <div class="section-card">
+            <h2>🔐 Account Information</h2>
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="usernameInput" placeholder="your_username">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Member Since</label>
+              <input type="text" id="memberSinceDisplay" disabled>
+            </div>
+            <h3>Change Password</h3>
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" placeholder="••••••••">
+            </div>
+            <div class="button-group">
+              <button class="btn btn-primary">🔐 Update Password</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRIVACY SECTION -->
+        <section id="privacy" class="content-section">
+          <div class="section-card">
+            <h2>🔒 Privacy Settings</h2>
+            <div class="form-group">
+              <label>Profile Visibility</label>
+              <select id="privacySelect">
+                <option value="public">Public - Everyone can see your profile</option>
+                <option value="friends">Friends Only</option>
+                <option value="private">Private - Only you can see your profile</option>
+              </select>
+            </div>
+            <h3>Sharing Permissions</h3>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>Show my builds to community</span>
+                <div class="switch active" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>Allow comments on my builds</span>
+                <div class="switch active" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>Allow people to copy my builds</span>
+                <div class="switch active" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+            <div class="button-group">
+              <button class="btn btn-primary" onclick="savePrivacy()">💾 Save Privacy Settings</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- THEME SECTION -->
+        <section id="theme" class="content-section">
+          <div class="section-card">
+            <h2>🎨 Theme & UI Settings</h2>
+            <h3>Theme Mode</h3>
+            <div class="grid-2">
+              <div style="cursor: pointer; text-align: center; padding: 16px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 215, 0, 0.18);" onclick="setTheme('dark')">
+                🌙<br><strong>Dark Mode</strong>
+              </div>
+              <div style="cursor: pointer; text-align: center; padding: 16px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 215, 0, 0.18);" onclick="setTheme('light')">
+                ☀️<br><strong>Light Mode</strong>
+              </div>
+            </div>
+            <h3>Team Theme</h3>
+            <div class="grid-2">
+              <div style="cursor: pointer; padding: 16px; border-radius: 8px; background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.18);" onclick="setTeamTheme('Lakers')">
+                <strong style="color: #ffd700;">Lakers</strong> Gold & Purple
+              </div>
+              <div style="cursor: pointer; padding: 16px; border-radius: 8px; background: rgba(0, 122, 51, 0.08);" onclick="setTeamTheme('Celtics')">
+                <strong style="color: #00a651;">Celtics</strong> Green & Black
+              </div>
+              <div style="cursor: pointer; padding: 16px; border-radius: 8px; background: rgba(29, 66, 138, 0.08);" onclick="setTeamTheme('Warriors')">
+                <strong style="color: #1d428a;">Warriors</strong> Blue & Gold
+              </div>
+              <div style="cursor: pointer; padding: 16px; border-radius: 8px; background: rgba(152, 0, 46, 0.08);" onclick="setTeamTheme('Heat')">
+                <strong style="color: #98002e;">Heat</strong> Red & Orange
+              </div>
+              <div style="cursor: pointer; padding: 16px; border-radius: 8px; background: rgba(0, 0, 0, 0.3);" onclick="setTeamTheme('Nets')">
+                <strong>Nets</strong> Black & White
+              </div>
+              <div style="cursor: pointer; padding: 16px; border-radius: 8px; background: rgba(229, 96, 33, 0.08);" onclick="setTeamTheme('Suns')">
+                <strong style="color: #e56021;">Suns</strong> Orange & Purple
+              </div>
+            </div>
+            <h3>Font Size</h3>
+            <div class="form-group">
+              <label>Adjust text size</label>
+              <input type="range" class="range-slider" min="12" max="20" value="16" onchange="setFontSize(this.value)">
+              <small>Current: <span id="fontSizeDisplay">16</span>px</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS SECTION -->
+        <section id="notifications" class="content-section">
+          <div class="section-card">
+            <h2>🔔 Notification Settings</h2>
+            <h3>In-App Notifications</h3>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>Enable all notifications</span>
+                <div class="switch active" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>Build comments</span>
+                <div class="switch active" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>Build likes</span>
+                <div class="switch active" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+            <h3>Email Notifications</h3>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>Email digests</span>
+                <div class="switch" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="toggle-switch">
+                <span>New build recommendations</span>
+                <div class="switch" onclick="toggleSwitch(this)"></div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- MYPLAYER BUILDER SECTION -->
+        <section id="myplayer" class="content-section">
+          <div class="section-card">
+            <h2>🏀 MyPlayer Builder</h2>
+            <p>Create and customize your player attributes, badges, and playstyle.</p>
+            
+            <h3>Player Attributes (0-99)</h3>
+            <div class="form-group">
+              <label>3-Point Shooting</label>
+              <input type="range" class="range-slider" min="0" max="99" value="75" id="attr3pt">
+              <small>Current: <span id="attr3ptDisplay">75</span></small>
+            </div>
+            <div class="form-group">
+              <label>Mid-Range Shooting</label>
+              <input type="range" class="range-slider" min="0" max="99" value="75" id="attrMid">
+              <small>Current: <span id="attrMidDisplay">75</span></small>
+            </div>
+            <div class="form-group">
+              <label>Driving Layup</label>
+              <input type="range" class="range-slider" min="0" max="99" value="80" id="attrLayup">
+              <small>Current: <span id="attrLayupDisplay">80</span></small>
+            </div>
+            <div class="form-group">
+              <label>Passing Accuracy</label>
+              <input type="range" class="range-slider" min="0" max="99" value="85" id="attrPass">
+              <small>Current: <span id="attrPassDisplay">85</span></small>
+            </div>
+            <div class="form-group">
+              <label>Defensive Perimeter</label>
+              <input type="range" class="range-slider" min="0" max="99" value="78" id="attrDef">
+              <small>Current: <span id="attrDefDisplay">78</span></small>
+            </div>
+
+            <h3>Height, Weight, Wingspan</h3>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Height</label>
+                <select>
+                  <option>6'4"</option>
+                  <option>6'5"</option>
+                  <option>6'6"</option>
+                  <option>6'7"</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Weight (lbs)</label>
+                <input type="text" placeholder="200">
+              </div>
+              <div class="form-group">
+                <label>Wingspan</label>
+                <input type="text" placeholder="6'8"">
+              </div>
+            </div>
+
+            <h3>Equipped Badges</h3>
+            <div class="badge-tier">
+              <span class="badge">Gold: Limitless Range</span>
+              <span class="badge">Gold: Hot Zone Hunter</span>
+              <span class="badge">Silver: Agent 3</span>
+              <span class="badge">Silver: Volume Shooter</span>
+            </div>
+            <button class="btn btn-secondary" onclick="manageBadges()">🏅 Manage Badges</button>
+
+            <div class="button-group" style="margin-top: 32px;">
+              <button class="btn btn-primary" onclick="saveBuild()">💾 Save Build</button>
+              <button class="btn btn-secondary" onclick="previewBuild()">👁️ Preview</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section id="stats" class="content-section">
+          <div class="section-card">
+            <h2>📊 Stats & Progression</h2>
+            
+            <h3>Your Career Stats</h3>
+            <div class="grid-2">
+              <div class="stat-card">
+                <div class="stat-value" id="statsOverall">87</div>
+                <div class="stat-label">Overall Rating</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="statsGames">0</div>
+                <div class="stat-label">Games Played</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="statsPoints">0.0</div>
+                <div class="stat-label">Points Per Game</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="statsAssists">0.0</div>
+                <div class="stat-label">Assists Per Game</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="statsRebounds">0.0</div>
+                <div class="stat-label">Rebounds Per Game</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="statsWinRate">0%</div>
+                <div class="stat-label">Win Rate</div>
+              </div>
+            </div>
+
+            <h3>Log Game Performance</h3>
+            <div class="form-group">
+              <label>Points Scored</label>
+              <input type="text" id="logPoints" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Assists</label>
+              <input type="text" id="logAssists" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Rebounds</label>
+              <input type="text" id="logRebounds" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label>Result</label>
+              <select id="logResult">
+                <option value="true">Won 🏆</option>
+                <option value="false">Lost ❌</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="logGame()">📝 Log Game</button>
+
+            <h3>Badges Unlocked</h3>
+            <div class="badge-tier">
+              <span class="badge">🥇 Gold: Clutch Gene</span>
+              <span class="badge">🥈 Silver: Difficult Shots</span>
+              <span class="badge">🥉 Bronze: Tireless Scorer</span>
+              <span class="badge">🏆 Hall of Fame: Unpluckable</span>
+            </div>
+
+            <h3>Rating Progression</h3>
+            <p>Your overall rating improves based on your performance:</p>
+            <p style="color: #ffd700; font-weight: 700;">86 → 87 ⬆️</p>
+          </div>
+        </section>
+
+        <!-- MY BUILDS SECTION -->
+        <section id="builds" class="content-section">
+          <div class="section-card">
+            <h2>🏗️ My Builds</h2>
+            <button class="btn btn-primary" onclick="createNewBuild()">➕ Create New Build</button>
+            
+            <div class="build-list" id="buildList">
+              <div class="build-item">
+                <div class="build-info">
+                  <h4>Three-Point Sniper</h4>
+                  <p>6'6" PG | 3-Point Specialist | 87 OVR</p>
+                </div>
+                <div class="build-actions">
+                  <button class="btn btn-secondary" onclick="editBuild()">✏️ Edit</button>
+                  <button class="btn btn-secondary" onclick="shareBuild()">📤 Share</button>
+                  <button class="btn btn-danger" onclick="deleteBuild()">🗑️ Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHARED BUILDS SECTION -->
+        <section id="shared" class="content-section">
+          <div class="section-card">
+            <h2>📤 Shared Builds</h2>
+            <p>Your builds shared with the community</p>
+            
+            <div id="sharedBuildsList">
+              <div class="shared-build">
+                <div class="shared-build-header">
+                  <div>
+                    <div class="shared-build-title">Offensive Playmaker</div>
+                    <div class="shared-build-author">By You • 3 days ago</div>
+                  </div>
+                  <div style="text-align: right;">
+                    <div style="color: #ffd700; font-weight: 700;">⭐ 12 Likes</div>
+                    <div style="font-size: 0.85rem;">💬 3 Comments</div>
+                  </div>
+                </div>
+                <p>6'5" PG | Playmaking & Shooting | Build for online play</p>
+                <div class="shared-build-actions">
+                  <button class="btn btn-secondary">👁️ View Comments</button>
+                  <button class="btn btn-secondary">🔗 Copy Link</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DATA SECTION -->
+        <section id="data" class="content-section">
+          <div class="section-card">
+            <h2>💾 Import/Export Data</h2>
+            
+            <h3>Export Your Data</h3>
+            <p>Download all your settings, builds, and stats as a JSON file.</p>
+            <button class="btn btn-primary" onclick="exportData()">⬇️ Export Data</button>
+
+            <h3 style="margin-top: 32px;">Import Data</h3>
+            <p>Restore your settings from a previously exported file.</p>
+            <div class="form-group">
+              <label>Upload JSON File</label>
+              <input type="file" id="importFile" accept=".json">
+            </div>
+            <button class="btn btn-primary" onclick="importData()">⬆️ Import Data</button>
+
+            <h3 style="margin-top: 32px; color: #f3c5c9;">Danger Zone</h3>
+            <p>⚠️ These actions cannot be undone.</p>
+            <button class="btn btn-danger" onclick="clearAllData()">🗑️ Reset All Settings</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 NBA 2K26 Elite Hub. All builds and stats are stored locally on your device.</p>
+  </footer>
+
+  <script src="settings.js"></script>
+  <script>
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      loadStats();
+      loadBuilds();
+      setupRangeSliders();
+    });
+
+    // Section switching
+    function switchSection(sectionId) {
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Profile management
+    function loadProfile() {
+      const profile = SettingsManager.getUserProfile();
+      document.getElementById('avatarDisplay').textContent = profile.avatar;
+      document.getElementById('avatarInput').value = profile.avatar;
+      document.getElementById('displayNameInput').value = profile.displayName;
+      document.getElementById('bioInput').value = profile.bio;
+      document.getElementById('favoriteTeamSelect').value = profile.favoriteTeam;
+      document.getElementById('usernameInput').value = profile.username;
+      document.getElementById('memberSinceDisplay').value = new Date(profile.createdAt).toLocaleDateString();
+    }
+
+    function saveProfile() {
+      SettingsManager.updateUserProfile({
+        avatar: document.getElementById('avatarInput').value || '🏀',
+        displayName: document.getElementById('displayNameInput').value,
+        bio: document.getElementById('bioInput').value,
+        favoriteTeam: document.getElementById('favoriteTeamSelect').value,
+        username: document.getElementById('usernameInput').value,
+      });
+      alert('✅ Profile saved successfully!');
+      loadProfile();
+    }
+
+    // Theme management
+    function setTheme(theme) {
+      const settings = SettingsManager.getAppSettings();
+      SettingsManager.updateAppSettings({ theme, teamTheme: settings.teamTheme });
+      alert(`✅ Theme changed to ${theme} mode!`);
+    }
+
+    function setTeamTheme(team) {
+      const settings = SettingsManager.getAppSettings();
+      SettingsManager.updateAppSettings({ theme: settings.theme, teamTheme: team });
+      alert(`✅ Team theme changed to ${team}!`);
+    }
+
+    function setFontSize(size) {
+      document.body.style.fontSize = size + 'px';
+      document.getElementById('fontSizeDisplay').textContent = size;
+      SettingsManager.updateAppSettings({ fontSize: size });
+    }
+
+    // Toggle switch functionality
+    function toggleSwitch(element) {
+      element.classList.toggle('active');
+    }
+
+    // Stats management
+    function loadStats() {
+      const stats = SettingsManager.getPlayerStats();
+      const overall = SettingsManager.calculateOverallRating();
+      document.getElementById('statsOverall').textContent = overall;
+      document.getElementById('statsGames').textContent = stats.games;
+      document.getElementById('statsPoints').textContent = stats.games > 0 ? (stats.points / stats.games).toFixed(1) : '0.0';
+      document.getElementById('statsAssists').textContent = stats.games > 0 ? (stats.assists / stats.games).toFixed(1) : '0.0';
+      document.getElementById('statsRebounds').textContent = stats.games > 0 ? (stats.rebounds / stats.games).toFixed(1) : '0.0';
+      document.getElementById('statsWinRate').textContent = stats.games > 0 ? Math.round(stats.winRate) + '%' : '0%';
+    }
+
+    function logGame() {
+      const points = parseInt(document.getElementById('logPoints').value) || 0;
+      const assists = parseInt(document.getElementById('logAssists').value) || 0;
+      const rebounds = parseInt(document.getElementById('logRebounds').value) || 0;
+      const won = document.getElementById('logResult').value === 'true';
+      
+      SettingsManager.addGameStats(points, assists, rebounds, won);
+      alert('✅ Game logged!');
+      document.getElementById('logPoints').value = '';
+      document.getElementById('logAssists').value = '';
+      document.getElementById('logRebounds').value = '';
+      loadStats();
+    }
+
+    // Build management
+    function loadBuilds() {
+      const builds = SettingsManager.getMyPlayerBuilds();
+      const listHTML = builds.map(build => `
+        <div class="build-item">
+          <div class="build-info">
+            <h4>${build.name}</h4>
+            <p>${build.height} ${build.position} | ${build.archetype} | ${build.overall}+ OVR</p>
+          </div>
+          <div class="build-actions">
+            <button class="btn btn-secondary">✏️ Edit</button>
+            <button class="btn btn-secondary" onclick="shareBuildAction(${build.id})">📤 Share</button>
+            <button class="btn btn-danger" onclick="deleteBuildAction(${build.id})">🗑️ Delete</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('buildList').innerHTML = listHTML || '<p>No builds yet. Create one to get started!</p>';
+    }
+
+    function saveBuild() {
+      const build = {
+        name: 'My Build',
+        height: '6\'6"',
+        position: 'SG',
+        archetype: '3-Point Specialist',
+        overall: 87,
+        attributes: {
+          threePoint: parseInt(document.getElementById('attr3pt').value),
+          midRange: parseInt(document.getElementById('attrMid').value),
+          layup: parseInt(document.getElementById('attrLayup').value),
+          passing: parseInt(document.getElementById('attrPass').value),
+          defense: parseInt(document.getElementById('attrDef').value),
+        }
+      };
+      SettingsManager.saveBuild(build);
+      alert('✅ Build saved!');
+      loadBuilds();
+    }
+
+    function deleteBuildAction(buildId) {
+      if (confirm('Are you sure?')) {
+        SettingsManager.deleteBuild(buildId);
+        loadBuilds();
+      }
+    }
+
+    function shareBuildAction(buildId) {
+      SettingsManager.shareBuild(buildId);
+      alert('✅ Build shared with community!');
+    }
+
+    // Data management
+    function exportData() {
+      const data = SettingsManager.exportSettings();
+      const dataStr = encodeURIComponent(data);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = 'data:text/json,' + dataStr;
+      downloadLink.download = 'my-2k26-settings.json';
+      downloadLink.click();
+    }
+
+    function importData() {
+      const file = document.getElementById('importFile').files[0];
+      if (!file) {
+        alert('Please select a file');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (SettingsManager.importSettings(e.target.result)) {
+          alert('✅ Settings imported!');
+          location.reload();
+        } else {
+          alert('❌ Import failed. Invalid file format.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      if (confirm('⚠️ This will delete ALL your settings, builds, and stats. Are you sure?')) {
+        if (confirm('This action cannot be undone. Click OK again to confirm.')) {
+          SettingsManager.clearAllData();
+          alert('✅ All data has been cleared.');
+          location.reload();
+        }
+      }
+    }
+
+    // Helper functions
+    function setupRangeSliders() {
+      document.querySelectorAll('input[type="range"]').forEach(slider => {
+        slider.addEventListener('input', (e) => {
+          const displayEl = document.getElementById(e.target.id + 'Display');
+          if (displayEl) {
+            displayEl.textContent = e.target.value;
+          }
+        });
+      });
+    }
+
+    function manageBadges() {
+      alert('Badge manager modal would open here');
+    }
+
+    function createNewBuild() {
+      alert('New build form would appear here');
+    }
+
+    function previewBuild() {
+      alert('Build preview would display here');
+    }
+
+    function savePr() {
+      alert('Privacy settings saved!');
+    }
+
+    function editBuild() {
+      alert('Build editor would open here');
+    }
+  </script>
+</body>
+</html>

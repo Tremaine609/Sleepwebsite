@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Playstyle Quiz - NBA 2K26 Elite Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, #07070a 0%, #12131a 40%, #07070a 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 12px 14px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+    main { padding: 32px 24px; max-width: 900px; margin: 0 auto; }
+    .quiz-container {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    .question {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+    }
+    .question:last-of-type { border-bottom: none; }
+    .question-number { color: #ffd700; font-weight: 700; font-size: 0.9rem; }
+    .question-title { font-size: 1.2rem; font-weight: 700; margin: 12px 0; }
+    .option {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.35);
+    }
+    .option input[type="radio"] {
+      margin-right: 12px;
+      accent-color: #ffd700;
+    }
+    .option label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      margin: 0;
+      font-weight: 500;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #ffd700, #ffb700);
+      color: #111;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 215, 0, 0.3);
+    }
+    .result-container {
+      background: rgba(12, 9, 25, 0.94);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: none;
+    }
+    .result-container.show { display: block; }
+    .result-title { color: #ffd700; font-size: 2rem; font-weight: 700; margin-bottom: 16px; }
+    .result-build {
+      background: rgba(255, 215, 0, 0.08);
+      border-left: 4px solid #ffd700;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .result-desc { font-size: 0.95rem; line-height: 1.8; margin-bottom: 12px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat { background: rgba(255, 215, 0, 0.12); padding: 10px; border-radius: 8px; font-weight: 600; }
+    .alt-builds {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+    }
+    .alt-build-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .reset-btn {
+      background: rgba(255, 215, 0, 0.12);
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+    footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 Build Playstyle Quiz</h1>
+    <p>Answer a few questions. We'll recommend your perfect build.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="grinding.html">💰 Grinding</a>
+    <a href="quiz.html">🎯 Quiz</a>
+  </nav>
+
+  <main>
+    <div class="quiz-container" id="quizForm">
+      <form onsubmit="submitQuiz(event)">
+        <div class="question">
+          <span class="question-number">Question 1 / 5</span>
+          <div class="question-title">What do you enjoy most in basketball?</div>
+          <div class="option">
+            <label>
+              <input type="radio" name="playstyle" value="shooter" required>
+              Shooting and scoring from anywhere
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="playstyle" value="slasher">
+              Attacking the rim and finishing
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="playstyle" value="lock">
+              Lockdown defense and steals
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="playstyle" value="facilitator">
+              Setting up teammates
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-number">Question 2 / 5</span>
+          <div class="question-title">How do you like to score?</div>
+          <div class="option">
+            <label>
+              <input type="radio" name="scoring" value="outside" required>
+              Outside shooting (3-pointers)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="scoring" value="midrange">
+              Mid-range and pull-ups
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="scoring" value="inside">
+              Paint and finishing
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="scoring" value="balanced">
+              Mix of everything
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-number">Question 3 / 5</span>
+          <div class="question-title">What role do you prefer in your team?</div>
+          <div class="option">
+            <label>
+              <input type="radio" name="role" value="primary" required>
+              Primary ball handler / Leader
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="role" value="secondary">
+              Secondary scorer
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="role" value="defender">
+              Defender / Anchor
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="role" value="versatile">
+              Versatile all-around player
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-number">Question 4 / 5</span>
+          <div class="question-title">Preferred game mode?</div>
+          <div class="option">
+            <label>
+              <input type="radio" name="mode" value="park" required>
+              Park (3v3 or 1v1)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="mode" value="rec">
+              Rec (5v5 Matchmaking)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="mode" value="proam">
+              Pro-Am (Squad Play)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="mode" value="mycareer">
+              MyCareer / Solo
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-number">Question 5 / 5</span>
+          <div class="question-title">What's your preferred position?</div>
+          <div class="option">
+            <label>
+              <input type="radio" name="position" value="pg" required>
+              Point Guard (PG)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="position" value="sg">
+              Shooting Guard (SG)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="position" value="sf">
+              Small Forward (SF)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="position" value="pf">
+              Power Forward (PF)
+            </label>
+          </div>
+          <div class="option">
+            <label>
+              <input type="radio" name="position" value="c">
+              Center (C)
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">📊 Get My Build Recommendation</button>
+      </form>
+    </div>
+
+    <div class="result-container" id="resultContainer">
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-build" id="resultBuild"></div>
+      <div id="resultStats" class="stats-grid"></div>
+      
+      <div class="alt-builds">
+        <h3 style="color: #ffd700; margin-top: 0;">Other Great Builds for Your Playstyle:</h3>
+        <div id="alternativeBuilds"></div>
+      </div>
+
+      <button class="reset-btn" onclick="resetQuiz()">🔄 Take Quiz Again</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA.</p>
+  </footer>
+
+  <script>
+    const buildRecommendations = {
+      shooter_pg: {
+        title: '3-Ball Initiator',
+        description: 'Elite shooter who also runs the offense. Space the floor and create for teammates with your shooting threat.',
+        stats: ['3PT: 95', 'SPD: 89', 'HND: 92', 'DEF: 74'],
+        tier: 'S-Tier',
+        alts: ['Playmaking Point Guard', 'Two-Way Facilitator']
+      },
+      shooter_sg: {
+        title: 'Pure Sharpshooter',
+        description: 'Elite three-point threat. Off-ball shooter who abuses screens and gets open. Clear shooters win games.',
+        stats: ['3PT: 99', 'MID: 95', 'SPD: 84', 'DEF: 70'],
+        tier: 'S-Tier',
+        alts: ['Two-Way Scorer', 'Mid-Range Specialist']
+      },
+      shooter_sf: {
+        title: 'Three-Level Scorer',
+        description: 'Can score from anywhere. Elite slashing plus shooting combo. Most versatile scorer on court.',
+        stats: ['ATH: 88', '3PT: 90', 'MID: 92', 'LAY: 89'],
+        tier: 'S-Tier',
+        alts: ['Two-Way Forward', 'Wings Lock']
+      },
+      slasher_pg: {
+        title: 'Slashing Playmaker',
+        description: 'Aggressive drives with playmaking. Attack the lane and dish to open teammates.',
+        stats: ['ATH: 91', 'SPD: 92', 'LAY: 88', 'HND: 84'],
+        tier: 'A-Tier',
+        alts: ['Quick First Step Guard', 'Two-Way Slasher']
+      },
+      slasher_sf: {
+        title: 'Athletic Forward',
+        description: 'Explosive slasher who can defend wings. Mix of scoring and two-way impact.',
+        stats: ['ATH: 94', 'DEF: 85', 'LAY: 91', 'SPD: 88'],
+        tier: 'A-Tier',
+        alts: ['Two-Way Slasher', 'Versatile Wing']
+      },
+      lock_pg: {
+        title: 'Defensive Point Guard',
+        description: 'Lock down opposing guards with elite defense. Control pace and frustrate opponents.',
+        stats: ['DEF: 96', 'SPD: 86', 'HND: 88', '3PT: 75'],
+        tier: 'A-Tier',
+        alts: ['Two-Way Facilitator', 'Defensive Leader']
+      },
+      lock_sf: {
+        title: 'Wings Lock',
+        description: 'Elite perimeter defender. Shut down opposing wings and control the paint on help.',
+        stats: ['DEF: 96', 'PHY: 88', 'SPD: 86', '3PT: 75'],
+        tier: 'A-Tier',
+        alts: ['Two-Way Forward', 'Defensive Anchor']
+      },
+      facilitator_pg: {
+        title: 'Playmaking Point Guard',
+        description: 'Run offense and setup teammates. High assists and low turnovers. Team leader.',
+        stats: ['HND: 95', 'SPD: 88', 'PAS: 94', 'DEF: 82'],
+        tier: 'A-Tier',
+        alts: ['Two-Way Facilitator', '3-Ball Initiator']
+      },
+      inside_c: {
+        title: 'Paint Beast',
+        description: 'Dominate the paint with elite strength. Finish everything at rim and control rebounding.',
+        stats: ['STR: 99', 'REB: 95', 'DUN: 93', 'DEF: 88'],
+        tier: 'S-Tier',
+        alts: ['Rim Protector', 'Stretch Five']
+      },
+      inside_pf: {
+        title: 'Inside-Out Forward',
+        description: 'Paint scoring with some shooting. Mid-range specialist who dominates the post.',
+        stats: ['MID: 90', 'STR: 89', 'REB: 88', 'DEF: 82'],
+        tier: 'A-Tier',
+        alts: ['Stretch Five', 'Two-Way Power']
+      }
+    };
+
+    function submitQuiz(event) {
+      event.preventDefault();
+      
+      const playstyle = document.querySelector('input[name="playstyle"]:checked').value;
+      const scoring = document.querySelector('input[name="scoring"]:checked').value;
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      const position = document.querySelector('input[name="position"]:checked').value;
+      
+      let buildKey = '';
+      if (playstyle === 'shooter' && position !== 'c') buildKey = `shooter_${position}`;
+      else if (playstyle === 'slasher') buildKey = `slasher_${position}`;
+      else if (playstyle === 'lock') buildKey = `lock_${position}`;
+      else if (playstyle === 'facilitator') buildKey = `facilitator_${position}`;
+      else if (scoring === 'inside' || position === 'c') buildKey = `inside_${position}`;
+      
+      if (!buildKey || !buildRecommendations[buildKey]) {
+        buildKey = `inside_${position}`;
+      }
+      
+      const build = buildRecommendations[buildKey];
+      
+      document.getElementById('quizForm').style.display = 'none';
+      document.getElementById('resultContainer').classList.add('show');
+      document.getElementById('resultTitle').textContent = build.title + ` (${build.tier})`;
+      document.getElementById('resultBuild').innerHTML = `<p>${build.description}</p>`;
+      
+      const statsHtml = build.stats.map(stat => `<div class="stat">${stat}</div>`).join('');
+      document.getElementById('resultStats').innerHTML = statsHtml;
+      
+      const altsHtml = build.alts.map(alt => `<div class="alt-build-card">✨ ${alt}</div>`).join('');
+      document.getElementById('alternativeBuilds').innerHTML = altsHtml;
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizForm').style.display = 'block';
+      document.getElementById('resultContainer').classList.remove('show');
+      document.querySelector('form').reset();
+    }
+  </script>
+</body>
+</html>

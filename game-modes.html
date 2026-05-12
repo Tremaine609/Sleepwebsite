@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Modes Guide - NBA 2K26 Elite Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, #07070a 0%, #12131a 40%, #07070a 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 16px 20px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+    main { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .mode-header {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .mode-header:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(255, 215, 0, 0.15);
+      border-color: rgba(255, 215, 0, 0.35);
+    }
+    .mode-name { font-size: 1.5rem; font-weight: 700; color: #ffd700; margin-bottom: 12px; }
+    .mode-section {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+      scroll-margin-top: 100px;
+    }
+    .mode-section h2 { color: #ffd700; margin-top: 0; }
+    .info-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .info-box strong { color: #ffd700; }
+    .build-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .build-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      transition: all 0.2s ease;
+    }
+    .build-item:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.25);
+    }
+    .build-name { font-weight: 700; color: #ffd700; margin-bottom: 4px; }
+    .build-desc { font-size: 0.85rem; opacity: 0.8; }
+    .tip-list { margin: 16px 0; }
+    .tip-list li { margin-bottom: 12px; line-height: 1.6; }
+    footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 Game Modes Guide</h1>
+    <p>Park, Rec, Pro-Am, MyCareer, MyTeam. Best builds and strategies for each.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html" style="border-bottom: 2px solid #ffd700;">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips & Tricks</a>
+    <a href="tier-lists.html">🏆 Tier Lists</a>
+    <a href="beginner.html">👶 Beginner Guide</a>
+    <a href="meta.html">🔥 Meta Updates</a>
+    <a href="community.html">🌎 Community</a>
+  </nav>
+
+  <main>
+    <div class="mode-grid">
+      <a href="#park" class="mode-header">
+        <div class="mode-name">🏀 Park</div>
+        <p>1v1, 2v2, 3v3 street courts. Fastest, most competitive mode.</p>
+      </a>
+      <a href="#rec" class="mode-header">
+        <div class="mode-name">👥 REC</div>
+        <p>5v5 matchmaking. Ranked, organized, team-focused.</p>
+      </a>
+      <a href="#proam" class="mode-header">
+        <div class="mode-name">🏆 Pro-Am</div>
+        <p>5v5 squad play. Competitive esports format.</p>
+      </a>
+      <a href="#mycareer" class="mode-header">
+        <div class="mode-name">📖 MyCareer</div>
+        <p>Single player story. Build progression and attribute leveling.</p>
+      </a>
+      <a href="#myteam" class="mode-header">
+        <div class="mode-name">🎴 MyTeam</div>
+        <p>Card collecting mode. Build teams from legends and current players.</p>
+      </a>
+    </div>
+
+    <div id="park" class="mode-section">
+      <h2>🏀 Park (Street Courts)</h2>
+      <p>The fastest, most competitive mode. Quick matches, reputation system, 1v1 through 3v3 games.</p>
+      
+      <div class="info-box">
+        <strong>💡 How It Works:</strong> Walk around the park, match into games with other players. Win streaks earn you Rep and VC. Losses tank your record. Pure skill-based.</div>
+
+      <h3 style="color: #ffd700;">Best Builds for Park</h3>
+      <div class="build-list">
+        <div class="build-item">
+          <div class="build-name">3-Ball Guard</div>
+          <div class="build-desc">Elite shooter. Max spacing. Cheese threes after screens.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">Two-Way Slasher</div>
+          <div class="build-desc">Balanced offense and defense. Works in 2v2 and 3v3.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">Playmaking Point</div>
+          <div class="build-desc">Control pace. Set up teammates. Assist machine.</div>
+        </div>
+      </div>
+
+      <h3 style="color: #ffd700;">Park Tips & Strategies</h3>
+      <ul class="tip-list">
+        <li><strong>Screens = Wins:</strong> Master off-ball screening. This is the dominant strategy in Park.</li>
+        <li><strong>1v1 Meta:</strong> Dribble god builds with ankle breakers. Fast dribble combos to break ankles.</li>
+        <li><strong>2v2 Meta:</strong> Floor spacing shooters and slashers. Pick and roll is king.</li>
+        <li><strong>3v3 Meta:</strong> More balanced team play. One elite shooter, one defender, one playmaker.</li>
+        <li><strong>Defensive Switching:</strong> Learn to switch on screens. Force mismatches. Crowd the ball handler.</li>
+        <li><strong>Stamina Management:</strong> Sprint strategically. Don't waste stamina early. Pace the game.</li>
+        <li><strong>Consistency:</strong> Win streaks matter. Keep momentum. Avoid bad teammates—leave the squad if needed.</li>
+      </ul>
+    </div>
+
+    <div id="rec" class="mode-section">
+      <h2>👥 REC (Rec Center)</h2>
+      <p>Ranked 5v5 matchmaking with ladder system. Most competitive non-squad mode. Perfect for grinders.</p>
+      
+      <div class="info-box">
+        <strong>💡 How It Works:</strong> Queue with random teammates or your squad. Win/loss record determines your tier. Climb the ranks from Bronze to Elite.</div>
+
+      <h3 style="color: #ffd700;">Best Builds for REC</h3>
+      <div class="build-list">
+        <div class="build-item">
+          <div class="build-name">3-Ball Guard</div>
+          <div class="build-desc">Space the floor. Run ceiling shooter and abuse off-ball.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">Facilitating Point</div>
+          <div class="build-desc">Lead the team. Setup teammates. Defensive enabler.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">Paint Beast</div>
+          <div class="build-desc">Finish lobs. Grab boards. Protect the rim.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">Two-Way Forward</div>
+          <div class="build-desc">Versatile defender. Space creator on offense.</div>
+        </div>
+      </div>
+
+      <h3 style="color: #ffd700;">REC Tips & Strategies</h3>
+      <ul class="tip-list">
+        <li><strong>Team Over ISO:</strong> Don't ISO every possession. Move the ball. Unselfish play wins Rec.</li>
+        <li><strong>Role-Playing:</strong> Play your position. If you're a big, stay in the paint. Guards, handle the ball.</li>
+        <li><strong>Communication:</strong> VoIP chat if possible. Call out defensive switches. Competitive Rec requires callouts.</li>
+        <li><strong>Spacing:</strong> Proper spacing wins 5v5. Don't clog the lane. Let your playmaker work.</li>
+        <li><strong>Fastbreak Efficiency:</strong> Run fast breaks. Most efficient way to score in Rec. Convert easy buckets.</li>
+        <li><strong>Defensive IQ:</strong> Help and recover. Rotate to open shooters. Close out aggressively.</li>
+        <li><strong>Win Streaks:</strong> Grind win streaks. Higher tiers = better opponents but more VC and rewards.</li>
+      </ul>
+    </div>
+
+    <div id="proam" class="mode-section">
+      <h2>🏆 Pro-Am (Squad Play)</h2>
+      <p>The highest competitive level. Only for squads with team chemistry and coordination.</p>
+      
+      <div class="info-box">
+        <strong>💡 How It Works:</strong> Form a squad with 5 players. Play matches against other squads. Win tournament brackets and seasons.</div>
+
+      <h3 style="color: #ffd700;">Best Builds for Pro-Am</h3>
+      <div class="build-list">
+        <div class="build-item">
+          <div class="build-name">Playmaking Point</div>
+          <div class="build-desc">Primary ball handler. Run the offense. Setup shooters.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">True Point Guard</div>
+          <div class="build-desc">Two-way PG with defensive lockdown capability.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">3-Ball Wing</div>
+          <div class="build-desc">Off-ball shooter. Creates spacing. Defensive stopper.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">Stretch Five</div>
+          <div class="build-desc">Floor spacing center. Picks off defenders. Range.</div>
+        </div>
+        <div class="build-item">
+          <div class="build-name">Two-Way Forward</div>
+          <div class="build-desc">Defensive anchor. Versatile wing defender.</div>
+        </div>
+      </div>
+
+      <h3 style="color: #ffd700;">Pro-Am Tips & Strategies</h3>
+      <ul class="tip-list">
+        <li><strong>Team Synergy:</strong> Practice together. Know your teammates' tendencies. Trust is key.</li>
+        <li><strong>Ball Movement:</strong> Extra passes win championships. Move the ball. Exploit defensive gaps.</li>
+        <li><strong>Pick and Roll:</strong> Master PnR combos. This is the Pro-Am bread and butter.</li>
+        <li><strong>Defensive Assignments:</strong> Each player guards a specific opponent. No switching randomly.</li>
+        <li><strong>Pace Control:</strong> Slow the game down. Control tempo. Forces other teams to adjust.</li>
+        <li><strong>Bench Rotations:</strong> Have subs ready. Don't get tired. Manage stamina across the squad.</li>
+        <li><strong>Scouting:</strong> Know opponent builds and tendencies. Gameplan accordingly.</li>
+      </ul>
+    </div>
+
+    <div id="mycareer" class="mode-section">
+      <h2>📖 MyCareer (Story Mode)</h2>
+      <p>Single-player career progression. Build attributes, grind badges, level up MyPlayer from 60 to 99.</p>
+      
+      <div class="info-box">
+        <strong>💡 How It Works:</strong> Start from scratch. Complete story missions. Play games to increase attributes and badge levels. Unlock new gear and endorsements.</div>
+
+      <h3 style="color: #ffd700;">MyCareer Tips</h3>
+      <ul class="tip-list">
+        <li><strong>Difficulty Scaling:</strong> Play on Hall of Fame ASAP. Badges level faster. Attributes grow quicker. Pain now, gain later.</li>
+        <li><strong>Badge Grinding:</strong> MyCareer is BEST for badge grinding. Core badges reach Gold faster here than online modes.</li>
+        <li><strong>Attribute Caps:</strong> Complete story missions to unlock higher attribute caps. This is crucial to max stats.</li>
+        <li><strong>Fast Leveling:</strong> Abuse simulation with accelerator. Grind games quickly through the season.</li>
+        <li><strong>Season Skip:</strong> Once you're comfortable, skip to the next season. Don't waste time on meaningless games.</li>
+        <li><strong>VC Farming:</strong> MyCareer generates VC. Complete daily objectives. Play games. Small but steady income.</li>
+        <li><strong>Endorsements:</strong> Sign endorsement deals for extra VC and attributes. Check dashboard for available deals.</li>
+      </ul>
+    </div>
+
+    <div id="myteam" class="mode-section">
+      <h2>🎴 MyTeam (Card Collection)</h2>
+      <p>Collect NBA player cards from current and legendary rosters. Build competitive teams using purchased, earned, or minted cards.</p>
+      
+      <div class="info-box">
+        <strong>💡 How It Works:</strong> Open card packs or buy cards from auction block. Build a 5-player team. Play online against other squads. Win games for rewards and MT (MyTeam currency).</div>
+
+      <h3 style="color: #ffd700;">MyTeam Tips</h3>
+      <ul class="tip-list">
+        <li><strong>F2P vs P2W:</strong> MyTeam is progressively harder to compete in without spending. But F2P is still viable with good planning.</li>
+        <li><strong>Budget Building:</strong> Don't spend VC on packs. Grind MT and buy specific cards. Targeted building beats random pulls.</li>
+        <li><strong>Challenges:</strong> Complete spotlight challenges. These give free good cards and MT. Zero spending required.</li>
+        <li><strong>Auction Flipping:</strong> Buy low, sell high. Learn card market trends. This is how serious players earn MT.</li>
+        <li><strong>Team Chem:</strong> Chemistry matters. Use cards from same team/era when possible. Better stats with matching lineups.</li>
+        <li><strong>Meta Cards:</strong> Certain cards are busted. Know which ones are worth the investment. Tier lists exist for this.</li>
+        <li><strong>Events & Seasons:</strong> Log in weekly. Complete seasonal challenges. Free rewards add up. Never skip your daily login.</li>
+      </ul>
+    </div>
+
+    <div class="mode-section">
+      <h2>📊 Mode Comparison</h2>
+      <table style="width: 100%; text-align: left; border-collapse: collapse;">
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <th style="padding: 12px; color: #ffd700;">Mode</th>
+          <th style="padding: 12px; color: #ffd700;">Skill Cap</th>
+          <th style="padding: 12px; color: #ffd700;">Grind Difficulty</th>
+          <th style="padding: 12px; color: #ffd700;">Best For</th>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Park</td>
+          <td style="padding: 12px;">Very High</td>
+          <td style="padding: 12px;">Medium</td>
+          <td style="padding: 12px;">Pure skill, 1v1 mastery</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">REC</td>
+          <td style="padding: 12px;">High</td>
+          <td style="padding: 12px;">Medium-High</td>
+          <td style="padding: 12px;">Team play, climbing ranks</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Pro-Am</td>
+          <td style="padding: 12px;">Extreme</td>
+          <td style="padding: 12px;">Very High</td>
+          <td style="padding: 12px;">Competitive squads only</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">MyCareer</td>
+          <td style="padding: 12px;">Low-Medium</td>
+          <td style="padding: 12px;">Low</td>
+          <td style="padding: 12px;">Attribute/badge leveling</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px;">MyTeam</td>
+          <td style="padding: 12px;">Medium</td>
+          <td style="padding: 12px;">High</td>
+          <td style="padding: 12px;">Card collection, meta teams</td>
+        </tr>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA. All rights reserved.</p>
+  </footer>
+</body>
+</html>

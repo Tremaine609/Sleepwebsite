@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System Showcase - NBA 2K26 Elite Hub</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    main {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .showcase-section {
+      margin-bottom: 4rem;
+    }
+
+    .showcase-title {
+      font-size: 1.8rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .demo-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: var(--radius-large);
+      padding: 1.5rem;
+      text-align: center;
+      transition: all var(--transition-normal);
+    }
+
+    .demo-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    .demo-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .demo-card h4 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    .color-palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .color-box {
+      padding: 2rem 1rem;
+      border-radius: var(--radius-medium);
+      text-align: center;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all var(--transition-normal);
+    }
+
+    .color-box:hover {
+      transform: scale(1.05);
+      border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    .primary { background: var(--color-primary); color: #111; }
+    .secondary { background: var(--color-secondary); color: #fff; }
+    .accent { background: var(--color-accent); color: #111; }
+    .success { background: var(--color-success); color: #111; }
+    .warning { background: var(--color-warning); color: #111; }
+    .danger { background: var(--color-danger); color: #fff; }
+    .info { background: var(--color-info); color: #111; }
+
+    .button-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .animation-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .animation-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: var(--radius-medium);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .animation-box.fade { animation: fadeIn 0.6s ease-out infinite; }
+    .animation-box.slide-left { animation: slideInLeft 0.6s ease-out infinite; }
+    .animation-box.slide-right { animation: slideInRight 0.6s ease-out infinite; }
+    .animation-box.pulse-anim { animation: pulse 2s ease-in-out infinite; }
+    .animation-box.glow-anim { animation: glow 2s ease-in-out infinite; }
+    .animation-box.float-anim { animation: float 3s ease-in-out infinite; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+      50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .code-block {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: var(--radius-medium);
+      padding: 1.5rem;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #00d084;
+      margin: 1rem 0;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: var(--radius-medium);
+    }
+
+    .feature-item::before {
+      content: '✓';
+      font-size: 1.5rem;
+      color: var(--color-success);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 Design System Showcase</h1>
+    <p>Professional Gaming UI/UX with Smooth Animations & Modern Aesthetics</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="user-settings.html">⚙️ Settings</a>
+    <a href="builds.html">🧬 Builds</a>
+  </nav>
+
+  <main class="container">
+    <!-- COLOR PALETTE -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">🎨 Color Palette</h2>
+      <p>A carefully selected gaming color scheme with vibrant accents and smooth gradients.</p>
+      <div class="color-palette">
+        <div class="color-box primary">
+          <div style="font-size: 0.8rem; opacity: 0.7;">Primary</div>
+          #ffd700
+        </div>
+        <div class="color-box secondary">
+          <div style="font-size: 0.8rem; opacity: 0.7;">Secondary</div>
+          #ff2d2d
+        </div>
+        <div class="color-box accent">
+          <div style="font-size: 0.8rem; opacity: 0.7;">Accent</div>
+          #00d4ff
+        </div>
+        <div class="color-box success">
+          <div style="font-size: 0.8rem; opacity: 0.7;">Success</div>
+          #00d084
+        </div>
+        <div class="color-box warning">
+          <div style="font-size: 0.8rem; opacity: 0.7;">Warning</div>
+          #ffb800
+        </div>
+        <div class="color-box danger">
+          <div style="font-size: 0.8rem; opacity: 0.7;">Danger</div>
+          #ff2d2d
+        </div>
+        <div class="color-box info">
+          <div style="font-size: 0.8rem; opacity: 0.7;">Info</div>
+          #00d4ff
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">🎴 Card Components</h2>
+      <p>Cards with professional shadows, hover effects, and smooth transitions.</p>
+      <div class="grid-3">
+        <div class="card fade-in">
+          <div class="card-icon">🏆</div>
+          <h4>Elite Builds</h4>
+          <p>S-tier meta builds optimized for competitive play and domination.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon">🎮</div>
+          <h4>Gameplay Guide</h4>
+          <p>Master the fundamentals with expert tips and advanced strategies.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon">⭐</div>
+          <h4>Community</h4>
+          <p>Share your builds, discuss strategies, and compete with others.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">🔘 Button Styles</h2>
+      <p>Interactive buttons with ripple effects and smooth hover animations.</p>
+      <div class="button-showcase">
+        <button class="btn btn-primary">💾 Primary Button</button>
+        <button class="btn btn-secondary">📋 Secondary Button</button>
+        <button class="btn btn-danger">🗑️ Delete Button</button>
+      </div>
+      <div class="code-block">&lt;button class="btn btn-primary"&gt;Click Me&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Delete&lt;/button&gt;</div>
+    </div>
+
+    <!-- BADGES & TIERS -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">🏷️ Badges & Tier System</h2>
+      <p>Visual classification system for builds, players, and achievements.</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <span class="badge">🥇 Gold Badge</span>
+        <span class="tier-s">S-Tier</span>
+        <span class="tier-a">A-Tier</span>
+        <span class="tier-b">B-Tier</span>
+        <span class="tier-c">C-Tier</span>
+      </div>
+    </div>
+
+    <!-- ANIMATIONS -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">✨ Animations & Effects</h2>
+      <p>Smooth, performant animations that bring your site to life.</p>
+      <div class="animation-demo">
+        <div class="animation-box fade-anim">💫 Fade In</div>
+        <div class="animation-box slide-left">⬅️ Slide Left</div>
+        <div class="animation-box slide-right">➡️ Slide Right</div>
+        <div class="animation-box pulse-anim">💓 Pulse</div>
+        <div class="animation-box glow-anim">🌟 Glow</div>
+        <div class="animation-box float-anim">🎈 Float</div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">📊 Stat Cards</h2>
+      <p>Display key metrics with visual emphasis and hover effects.</p>
+      <div class="grid-4">
+        <div class="stat-card fade-in">
+          <div class="stat-value">87</div>
+          <div class="stat-label">Overall</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-value">95</div>
+          <div class="stat-label">3-Point</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-value">88</div>
+          <div class="stat-label">Speed</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-value">82</div>
+          <div class="stat-label">Defense</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY FEATURES -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">🚀 Key Features</h2>
+      <div class="feature-list">
+        <div class="feature-item">Modern Gaming Aesthetic</div>
+        <div class="feature-item">Dark Mode Optimized</div>
+        <div class="feature-item">Smooth Animations</div>
+        <div class="feature-item">Responsive Design</div>
+        <div class="feature-item">Accessibility First</div>
+        <div class="feature-item">High Performance</div>
+        <div class="feature-item">Team Color Support</div>
+        <div class="feature-item">Mobile Friendly</div>
+      </div>
+    </div>
+
+    <!-- RESPONSIVE GRIDS -->
+    <div class="showcase-section">
+      <h2 class="showcase-title">📐 Responsive Grid Systems</h2>
+      <p>Automatically adapt to any screen size with built-in grid classes.</p>
+      <div class="grid-2">
+        <div class="card fade-in">
+          <h4>Grid-2 (2 Columns)</h4>
+          <p>Perfect for side-by-side content on desktop, stacks on mobile.</p>
+        </div>
+        <div class="card fade-in">
+          <h4>Automatic Breakpoints</h4>
+          <p>Responsive design is built-in, no extra work required!</p>
+        </div>
+      </div>
+      <div style="margin-top: 2rem;">
+        <h4 style="color: var(--color-primary); margin-bottom: 1rem;">Available Grid Classes:</h4>
+        <ul style="color: var(--text-secondary); line-height: 2;">
+          <li><code style="color: #00d084;">.grid-2</code> - 2 columns (250px min)</li>
+          <li><code style="color: #00d084;">.grid-3</code> - 3 columns (280px min)</li>
+          <li><code style="color: #00d084;">.grid-4</code> - 4 columns (200px min)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GETTING STARTED -->
+    <div class="showcase-section" style="background: rgba(0, 212, 255, 0.05); padding: 2rem; border-radius: var(--radius-large); border: 1px solid rgba(0, 212, 255, 0.2);">
+      <h2 class="showcase-title">🎯 Getting Started</h2>
+      <p>Implementing the design system is simple. Just add the CSS link to your page:</p>
+      <div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="theme.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="card fade-in"&gt;
+    &lt;h3&gt;Your Content&lt;/h3&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+      <p>For complete documentation, see <strong>DESIGN_GUIDE.md</strong></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 NBA 2K26 Elite Hub Design System v1.0</p>
+    <p style="font-size: 0.9rem; opacity: 0.7;">Built with modern CSS, gaming aesthetics, and smooth animations</p>
+  </footer>
+</body>
+</html>

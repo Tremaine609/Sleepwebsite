@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VC & Grinding Guide - NBA 2K26 Elite Hub</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    main {
+      padding: 2rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grinding-hero {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 45, 45, 0.08));
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: var(--radius-large);
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .grinding-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent 70%);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .grinding-hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .grinding-hero p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+      color: var(--text-secondary);
+    }
+
+    .section {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: var(--radius-large);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.8s ease-out;
+      transition: all var(--transition-normal);
+    }
+
+    .section:hover {
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .section h2 {
+      color: var(--color-primary);
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grind-method {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 45, 45, 0.02));
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: var(--radius-medium);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .grind-method::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    .grind-method:hover {
+      transform: translateX(8px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .method-info h3 {
+      margin: 0 0 0.5rem;
+      color: var(--color-primary);
+      font-size: 1.2rem;
+    }
+
+    .method-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin: 0.5rem 0;
+      line-height: 1.6;
+    }
+
+    .method-rate-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .method-rate {
+      font-weight: 800;
+      color: var(--color-primary);
+      font-size: 1.5rem;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-medium);
+      white-space: nowrap;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+    .method-rate-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .daily-challenge {
+      background: linear-gradient(135deg, rgba(0, 208, 132, 0.1), rgba(0, 212, 255, 0.05));
+      border: 1px solid rgba(0, 208, 132, 0.3);
+      border-radius: var(--radius-medium);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .daily-challenge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 208, 132, 0.8), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    .daily-challenge:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 20px rgba(0, 208, 132, 0.3);
+    }
+
+    .challenge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .challenge-title {
+      font-weight: 700;
+      color: #00d084;
+      font-size: 1.1rem;
+    }
+
+    .challenge-reward {
+      font-weight: 800;
+      color: #00d084;
+      font-size: 1rem;
+      background: rgba(0, 208, 132, 0.15);
+      border: 1px solid rgba(0, 208, 132, 0.3);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-medium);
+    }
+
+    .challenge-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .pro-tip {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+      border-left: 4px solid var(--color-primary);
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      border-right: 1px solid rgba(255, 215, 0, 0.2);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: var(--radius-medium);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      position: relative;
+    }
+
+    .pro-tip::before {
+      content: '💡';
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 1.5rem;
+      opacity: 0.7;
+    }
+
+    .pro-tip-text {
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .grind-method {
+        grid-template-columns: 1fr;
+      }
+
+      .method-rate-section {
+        align-items: flex-start;
+      }
+
+      .grinding-hero h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💰 VC & Grinding Guide</h1>
+    <p>Fastest VC methods, best career games, and complete F2P strategy.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🛠️ Builds</a>
+    <a href="grinding.html">💰 Grinding</a>
+    <a href="tier-lists.html">⭐ Tier Lists</a>
+    <a href="tips.html">📚 Tips</a>
+    <a href="quiz.html">❓ Quiz</a>
+  </nav>
+
+  <main>
+    <div class="grinding-hero fade-in">
+      <h2>Master the Grind</h2>
+      <p>Dominate MyCareer with the most efficient VC farming methods. Go from broke to stacked.</p>
+    </div>
+
+    <!-- BEST VC METHODS -->
+    <section class="section fade-in">
+      <h2>⚡ Best VC Methods (Fast ➜ Slow)</h2>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>🔥 Spotlight Challenges</h3>
+          <div class="method-desc">Easiest & fastest VC farm. Beat an AI opponent in casual difficulty.</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">15,000 VC</div>
+          <div class="method-rate-label">Per Game</div>
+        </div>
+      </div>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>🏀 MyCareer Games (Historic Wins)</h3>
+          <div class="method-desc">Play full games on higher difficulty. More realistic but takes longer.</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">5,000-8,000 VC</div>
+          <div class="method-rate-label">Per Game</div>
+        </div>
+      </div>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>🎯 Domination Events</h3>
+          <div class="method-desc">Limited-time events with bonus VC multipliers. Check daily!</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">20,000+ VC</div>
+          <div class="method-rate-label">Per Event</div>
+        </div>
+      </div>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>💎 Locker Codes</h3>
+          <div class="method-desc">Free VC from social media. New codes drop weekly!</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">3,000-5,000 VC</div>
+          <div class="method-rate-label">Per Code</div>
+        </div>
+      </div>
+
+      <div class="pro-tip">
+        <div class="pro-tip-text"><strong>PRO TIP:</strong> Stack Spotlight Challenges + Event bonuses for 2x earnings. Grind on weekends when bonus multipliers are active!</div>
+      </div>
+    </section>
+
+    <!-- DAILY CHALLENGES -->
+    <section class="section fade-in">
+      <h2>📋 Daily Challenges & Bonuses</h2>
+
+      <div class="daily-challenge">
+        <div class="challenge-header">
+          <div class="challenge-title">Daily MyCareer Win</div>
+          <div class="challenge-reward">+2,000 VC</div>
+        </div>
+        <div class="challenge-desc">Win any MyCareer game. Resets daily.</div>
+      </div>
+
+      <div class="daily-challenge">
+        <div class="challenge-header">
+          <div class="challenge-title">5 Spotlight Wins</div>
+          <div class="challenge-reward">+10,000 VC</div>
+        </div>
+        <div class="challenge-desc">Complete 5 Spotlight Challenges in one day.</div>
+      </div>
+
+      <div class="daily-challenge">
+        <div class="challenge-header">
+          <div class="challenge-title">Weekly Grind (7 Games)</div>
+          <div class="challenge-reward">+25,000 VC</div>
+        </div>
+        <div class="challenge-desc">Win 7 games throughout the week. Weekly bonus!</div>
+      </div>
+
+      <div class="daily-challenge">
+        <div class="challenge-header">
+          <div class="challenge-title">Season Pass XP</div>
+          <div class="challenge-reward">+1,500 VC</div>
+        </div>
+        <div class="challenge-desc">Earn 500 XP in Season-related activities.</div>
+      </div>
+
+      <div class="pro-tip">
+        <div class="pro-tip-text"><strong>BONUS ALERT:</strong> Tuesday-Thursday = 1.5x VC multiplier. Friday-Sunday = 2x multiplier. Plan your grinding accordingly!</div>
+      </div>
+    </section>
+
+    <!-- F2P STRATEGY -->
+    <section class="section fade-in">
+      <h2>🎮 F2P (Free-to-Play) Strategy</h2>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>🚀 The 3-Hour Grind</h3>
+          <div class="method-desc">Efficient method: 3 Spotlights + 2 MyCareer games. No real money spent.</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">50,000 VC</div>
+          <div class="method-rate-label">3 Hours</div>
+        </div>
+      </div>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>💰 VC Spending Priority</h3>
+          <div class="method-desc">1. Badges (gameplay) → 2. Upgrades (attributes) → 3. Cosmetics (last)</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">Smart</div>
+          <div class="method-rate-label">Budget</div>
+        </div>
+      </div>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>🏆 Level Milestones</h3>
+          <div class="method-desc">Every level up = free VC reward. Keeps snowballing your currency.</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">Auto</div>
+          <div class="method-rate-label">Passive</div>
+        </div>
+      </div>
+
+      <div class="pro-tip">
+        <div class="pro-tip-text"><strong>GOLDEN RULE:</strong> Grind spotlights until level 30, then switch to MyCareer for better VC rates at higher levels. Always do daily challenges!</div>
+      </div>
+    </section>
+
+    <!-- MISTAKES TO AVOID -->
+    <section class="section fade-in">
+      <h2>⚠️ Grinding Mistakes to Avoid</h2>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>❌ Don't Buy VC Packs Early</h3>
+          <div class="method-desc">Waste of money. Grind free VC first, spend wisely.</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">-80%</div>
+          <div class="method-rate-label">Value</div>
+        </div>
+      </div>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>❌ Don't Neglect Locker Codes</h3>
+          <div class="method-desc">Leave free VC on the table. Check Twitter for new codes daily!</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">-15%</div>
+          <div class="method-rate-label">Money</div>
+        </div>
+      </div>
+
+      <div class="grind-method">
+        <div class="method-info">
+          <h3>❌ Don't Grind Wrong Difficulty</h3>
+          <div class="method-desc">Easy doesn't pay well. Starter difficulty pays + is still beatable.</div>
+        </div>
+        <div class="method-rate-section">
+          <div class="method-rate">-40%</div>
+          <div class="method-rate-label">Earnings</div>
+        </div>
+      </div>
+
+      <div class="pro-tip">
+        <div class="pro-tip-text"><strong>TLDR:</strong> Grind consistently, use daily quests, don't spend until level 15+, and always claim locker codes!</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub | Master the MyCareer Grind 🏀</p>
+  </footer>
+</body>
+</html>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="grinding.html">💰 Grinding</a>
+    <a href="quiz.html">🎯 Quiz</a>
+  </nav>
+
+  <main>
+    <div class="section">
+      <h2>🏀 Fastest VC Methods (Ranked by Rate/Hour)</h2>
+      
+      <div class="method-card">
+        <div class="method-info">
+          <h3>1. NBA Pro Contests (Fastest)</h3>
+          <p class="method-desc">Win 3 NBA Pro difficulty games in a row. Extreme VC for winning streaks.</p>
+        </div>
+        <div>
+          <div class="method-rate">~2500 VC/hr</div>
+          <div class="method-rate-label">HIGH</div>
+        </div>
+      </div>
+
+      <div class="method-card">
+        <div class="method-info">
+          <h3>2. MyCareer Playoffs</h3>
+          <p class="method-desc">Play playoff games in MyCareer. Higher VC payouts than regular season.</p>
+        </div>
+        <div>
+          <div class="method-rate">~2200 VC/hr</div>
+          <div class="method-rate-label">VERY HIGH</div>
+        </div>
+      </div>
+
+      <div class="method-card">
+        <div class="method-info">
+          <h3>3. Endorsement Deals</h3>
+          <p class="method-desc">Sign multiple sponsor deals. Passive VC income. Stacks up over time.</p>
+        </div>
+        <div>
+          <div class="method-rate">~1800 VC/hr</div>
+          <div class="method-rate-label">PASSIVE</div>
+        </div>
+      </div>
+
+      <div class="method-card">
+        <div class="method-info">
+          <h3>4. Seasonal Challenges</h3>
+          <p class="method-desc">New challenges every week. Some pay 500-1000 VC each.</p>
+        </div>
+        <div>
+          <div class="method-rate">~1500 VC/hr</div>
+          <div class="method-rate-label">HIGH</div>
+        </div>
+      </div>
+
+      <div class="method-card">
+        <div class="method-info">
+          <h3>5. Regular MyCareer Games</h3>
+          <p class="method-desc">Play out your career on high difficulty. Steady income but slow.</p>
+        </div>
+        <div>
+          <div class="method-rate">~900 VC/hr</div>
+          <div class="method-rate-label">STEADY</div>
+        </div>
+      </div>
+
+      <div class="pro-tip">
+        <strong>⚡ Pro Strategy:</strong> Combine methods. Play Pro Contests + endorse deals + seasonal challenges for maximum VC/hour. Don't rely on one method.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📅 Daily & Weekly Rewards (F2P Grinding)</h2>
+      
+      <h3 style="color: #ffd700; margin-top: 0;">Daily Tasks</h3>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Login Daily</div>
+        <p>~100 VC per login. Free money just for playing.</p>
+      </div>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Complete Daily Challenge</div>
+        <p>~200-400 VC per challenge. Easy objectives, quick money.</p>
+      </div>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Seasonal Pass (Free Tier)</div>
+        <p>~50 VC per tier unlock. Passive rewards as you play.</p>
+      </div>
+
+      <h3 style="color: #ffd700; margin-top: 20px;">Weekly Tasks</h3>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Weekly Challenges</div>
+        <p>~500-800 VC per week. Higher reward than daily.</p>
+      </div>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Park Events</div>
+        <p>~300-600 VC depending on mode. Win streaks = more VC.</p>
+      </div>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Seasonal Spotlight</div>
+        <p>~1000+ VC for completing themed challenges.</p>
+      </div>
+
+      <h3 style="color: #ffd700; margin-top: 20px;">Monthly Tasks</h3>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Season Completion</div>
+        <p>~2000-3000 VC for completing full seasonal pass.</p>
+      </div>
+      <div class="daily-challenge">
+        <div class="challenge-reward">Monthly Special Events</div>
+        <p>~1500-2500 VC for special limited-time events.</p>
+      </div>
+
+      <div class="pro-tip">
+        <strong>💡 Tip:</strong> You can earn 3,000-4,000 VC per month entirely F2P. Just log in daily and complete challenges. No money spent needed.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎮 Best MyCareer Games for VC Grinding</h2>
+      
+      <h3 style="color: #ffd700;">Highest Payout Games</h3>
+      <ul>
+        <li><strong>Playoff Games:</strong> 1.5x VC multiplier. Play playoffs on Hall of Fame for massive payouts.</li>
+        <li><strong>Championship Games:</strong> Final games pay double. Worth grinding to the finals just for this.</li>
+        <li><strong>Pro Tier Games:</strong> Pro difficulty=higher base VC. Stack with playoff+pro for 3x multiplier.</li>
+        <li><strong>Back-to-Back Wins:</strong> Win streaks give bonus VC. 3-5 game win streaks compound earnings.</li>
+      </ul>
+
+      <h3 style="color: #ffd700; margin-top: 16px;">Time Management</h3>
+      <ul>
+        <li><strong>Simulate Games:</strong> Use accelerator to simulate non-critical games. Save real games for VC grinding.</li>
+        <li><strong>Skip Cutscenes:</strong> Skip all story cutscenes. Just grind games fast.</li>
+        <li><strong>Quick Games:</strong> Play on shorter quarter lengths (6 min). Finish games in 10-15 minutes.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🚀 Complete F2P Strategy (Month 1)</h2>
+      
+      <h3 style="color: #ffd700;">Week 1-2</h3>
+      <ul>
+        <li>Play MyCareer story normally. Get to 85 overall.</li>
+        <li>Complete all daily challenges (+1,200 VC)</li>
+        <li>Complete all weekly challenges (+800 VC)</li>
+        <li>Total: ~2,000 VC</li>
+      </ul>
+
+      <h3 style="color: #ffd700;">Week 3-4</h3>
+      <ul>
+        <li>Grind Pro Contests. Win 3 pro games in a row repeatedly.</li>
+        <li>Sign endorsement deals with brands.</li>
+        <li>Complete seasonal challenges as they drop.</li>
+        <li>Total: ~4,500 VC</li>
+      </ul>
+
+      <h3 style="color: #ffd700;">Total Month 1</h3>
+      <p><strong>~6,500 VC earned completely F2P</strong>. Use this for core badge unlocks or crucial attribute boosts.</p>
+
+      <div class="pro-tip">
+        <strong>📊 Math:</strong> By Month 2, you'll have enough F2P VC to unlock a couple core badge tiers. By Month 3, you're competitive. Patience pays off.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>💎 Smart VC Spending (Budget Tips)</h2>
+      
+      <h3 style="color: #ffd700;">Priority 1: Core Badges (Non-Negotiable)</h3>
+      <ul>
+        <li>Quick First Step → Gold (800 VC)</li>
+        <li>Catch & Shoot → Gold (800 VC)</li>
+        <li>Handles for Days → Gold (800 VC)</li>
+      </ul>
+
+      <h3 style="color: #ffd700;">Priority 2: Secondary Badges</h3>
+      <ul>
+        <li>Your position's key badge → Gold (800 VC)</li>
+        <li>Defensive badge → Silver (400 VC)</li>
+      </ul>
+
+      <h3 style="color: #ffd700;">Priority 3: Cosmetics (After Badges)</h3>
+      <ul>
+        <li>New sleeve design or shoe (300-500 VC)</li>
+        <li>Limited drip gear (600+ VC)</li>
+      </ul>
+
+      <h3 style="color: #ffd700;">✋ NEVER SPEND ON</h3>
+      <ul>
+        <li>Random card packs (Wasteful)</li>
+        <li>Respecs early (Lock in your build first)</li>
+        <li>Premium cosmetics before competitive player level</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>📊 VC Earning Timeline (With Realistic Numbers)</h2>
+      <table style="width: 100%; text-align: left; border-collapse: collapse; margin-top: 16px;">
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <th style="padding: 12px; color: #ffd700;">Time</th>
+          <th style="padding: 12px; color: #ffd700;">Method</th>
+          <th style="padding: 12px; color: #ffd700;">VC Earned</th>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Week 1</td>
+          <td style="padding: 12px;">MyCareer + Daily Challenges</td>
+          <td style="padding: 12px;">1,200 VC</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Week 2</td>
+          <td style="padding: 12px;">MyCareer + Endorsements Start</td>
+          <td style="padding: 12px;">1,800 VC</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Week 3</td>
+          <td style="padding: 12px;">Pro Contests + Seasonal</td>
+          <td style="padding: 12px;">2,500 VC</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Week 4</td>
+          <td style="padding: 12px;">Pro Contests + Full Setup</td>
+          <td style="padding: 12px;">3,200 VC</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px;">💰 Month Total</td>
+          <td style="padding: 12px;">Combined F2P</td>
+          <td style="padding: 12px;">8,700 VC</td>
+        </tr>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA.</p>
+  </footer>
+</body>
+</html>

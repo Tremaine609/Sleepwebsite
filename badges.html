@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge Tier Lists & Recommendations - NBA 2K26 Elite Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, #07070a 0%, #12131a 40%, #07070a 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 16px 20px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+    main { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+    .section {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .section h2 { color: #ffd700; margin-top: 0; }
+    .tier-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: start;
+    }
+    .tier-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 120px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: white;
+    }
+    .tier-s { background: linear-gradient(135deg, #ff3333, #cc0000); }
+    .tier-a { background: linear-gradient(135deg, #ffd700, #ffb700); }
+    .tier-b { background: linear-gradient(135deg, #64c8ff, #3a9fe8); }
+    .tier-c { background: linear-gradient(135deg, #999, #666); }
+    .badge-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .badge-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      transition: all 0.2s ease;
+    }
+    .badge-item:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.25);
+    }
+    .badge-name { font-weight: 700; color: #ffd700; margin-bottom: 4px; }
+    .badge-desc { font-size: 0.85rem; opacity: 0.8; }
+    .position-badges {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .position-badges h3 { color: #ffd700; margin-top: 0; }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .core-badge {
+      background: rgba(255, 215, 0, 0.12);
+      border: 2px solid rgba(255, 215, 0, 0.25);
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+    footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ Badge System Explained</h1>
+    <p>Tier lists, best badges per position, and grinding strategies.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html" style="border-bottom: 2px solid #ffd700;">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips & Tricks</a>
+    <a href="tier-lists.html">🏆 Tier Lists</a>
+    <a href="beginner.html">👶 Beginner Guide</a>
+    <a href="meta.html">🔥 Meta Updates</a>
+    <a href="community.html">🌎 Community</a>
+  </nav>
+
+  <main>
+    <div class="section">
+      <h2>🏆 Overall Badge Tier List</h2>
+      <p>These rankings apply across all positions. Core badges you need first.</p>
+      
+      <div class="tier-row">
+        <div class="tier-label tier-s">S</div>
+        <div class="badge-list">
+          <div class="badge-item">
+            <div class="badge-name">Quick First Step</div>
+            <div class="badge-desc">Explosive speed boost off dribble starts. Essential for guards.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Dribble Gawd</div>
+            <div class="badge-desc">Ball handling and ankle breaker animations improved. Dribble GOATs use this.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Catch and Shoot</div>
+            <div class="badge-desc">Boost to 3PT shooting off catch. Meta for shooters.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Steady Shooter</div>
+            <div class="badge-desc">Reduced shot meter difficulty. Greens more often.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Defensive Leader</div>
+            <div class="badge-desc">Team defense boost. Absolutely broken in squad play.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-a">A</div>
+        <div class="badge-list">
+          <div class="badge-item">
+            <div class="badge-name">Handles for Days</div>
+            <div class="badge-desc">Reduces energy loss while dribbling. Stamina enabler.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Ankle Breaker</div>
+            <div class="badge-desc">Better ankle breaker animations and success rate.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Space Creator</div>
+            <div class="badge-desc">Boost when creating separation for shots.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Tight Handles</div>
+            <div class="badge-desc">Better ball handling in contested situations.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Gold Poster</div>
+            <div class="badge-desc">Elite dunking over defenders. Power dunks improved.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-b">B</div>
+        <div class="badge-list">
+          <div class="badge-item">
+            <div class="badge-name">Stop and Go</div>
+            <div class="badge-desc">Better stopping mechanics and crossovers after sprints.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Showtime</div>
+            <div class="badge-desc">Pass assists strength improved. Better pass timing.</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-name">Intrigued Defender</div>
+            <div class="badge-desc">Defense stays closer on drives. Decent utility.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>� Badge Tier Breakdown</h2>
+      <p>Interactive table showing how badge effects scale by level and position. Select a badge to see details.</p>
+      <select id="badge-select" onchange="showBadgeBreakdown()" style="margin-bottom: 20px; padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); color: #f2ece4; border: 1px solid rgba(255, 215, 0, 0.18);">
+        <option value="">Select a Badge</option>
+        <option value="quick-first-step">Quick First Step</option>
+        <option value="dribble-gawd">Dribble Gawd</option>
+        <option value="catch-shoot">Catch and Shoot</option>
+        <option value="steady-shooter">Steady Shooter</option>
+        <option value="defensive-leader">Defensive Leader</option>
+      </select>
+      <div id="badge-table" style="display: none;">
+        <table style="width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.06); border-radius: 8px; overflow: hidden;">
+          <thead style="background: rgba(255, 215, 0, 0.12);">
+            <tr>
+              <th style="padding: 12px; text-align: left; color: #ffd700;">Level</th>
+              <th style="padding: 12px; text-align: left; color: #ffd700;">Effect</th>
+              <th style="padding: 12px; text-align: left; color: #ffd700;">Position Scaling</th>
+            </tr>
+          </thead>
+          <tbody id="badge-details">
+            <!-- Dynamic content -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>�📍 Best Badges by Position</h2>
+      
+      <div class="position-badges">
+        <h3>🎯 Point Guard (PG)</h3>
+        <p style="margin-top: 0;">Playmakers and scorers. Focus on handles and shot creation.</p>
+        <div class="badge-grid">
+          <div class="core-badge">Quick First Step</div>
+          <div class="core-badge">Handles for Days</div>
+          <div class="core-badge">Steady Shooter</div>
+          <div class="core-badge">Ankle Breaker</div>
+          <div class="core-badge">Defensive Leader</div>
+          <div class="core-badge">Dribble Gawd</div>
+        </div>
+      </div>
+
+      <div class="position-badges">
+        <h3>🔫 Shooting Guard (SG)</h3>
+        <p style="margin-top: 0;">High volume scorers. Max out shooting and shot creation.</p>
+        <div class="badge-grid">
+          <div class="core-badge">Catch and Shoot</div>
+          <div class="core-badge">Steady Shooter</div>
+          <div class="core-badge">Space Creator</div>
+          <div class="core-badge">Quick First Step</div>
+          <div class="core-badge">Dribble Gawd</div>
+          <div class="core-badge">Defensive Leader</div>
+        </div>
+      </div>
+
+      <div class="position-badges">
+        <h3>⭐ Small Forward (SF)</h3>
+        <p style="margin-top: 0;">Versatile. Mix of shooting, slashing, and defense.</p>
+        <div class="badge-grid">
+          <div class="core-badge">Catch and Shoot</div>
+          <div class="core-badge">Space Creator</div>
+          <div class="core-badge">Quick First Step</div>
+          <div class="core-badge">Defensive Leader</div>
+          <div class="core-badge">Gold Poster</div>
+          <div class="core-badge">Steady Shooter</div>
+        </div>
+      </div>
+
+      <div class="position-badges">
+        <h3>💪 Power Forward (PF)</h3>
+        <p style="margin-top: 0;">Paint presence. Strength and rebounding are key.</p>
+        <div class="badge-grid">
+          <div class="core-badge">Space Creator</div>
+          <div class="core-badge">Catch and Shoot (if stretch)</div>
+          <div class="core-badge">Gold Poster</div>
+          <div class="core-badge">Defensive Leader</div>
+          <div class="core-badge">Extender (rebounding)</div>
+          <div class="core-badge">Relentless Finisher</div>
+        </div>
+      </div>
+
+      <div class="position-badges">
+        <h3>🏔️ Center (C)</h3>
+        <p style="margin-top: 0;">Rim protection and paint dominance.</p>
+        <div class="badge-grid">
+          <div class="core-badge">Defensive Leader</div>
+          <div class="core-badge">Gold Poster</div>
+          <div class="core-badge">Relentless Finisher</div>
+          <div class="core-badge">Extender</div>
+          <div class="core-badge">Space Creator (if stretch)</div>
+          <div class="core-badge">Pick and Pop Master</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⚡ Badge Grinding Tips</h2>
+      <ul>
+        <li><strong>Play Your Role:</strong> Use badge challenges. Shoot badges by shooting, passing badges by passing, etc.</li>
+        <li><strong>Difficulty Matters:</strong> Hall of Fame difficulty badges level up faster than Pro.</li>
+        <li><strong>MyCareer vs Park:</strong> Core badges level up faster in MyCareer. Grind there first when possible.</li>
+        <li><strong>Badge Challenge Milestones:</strong> Complete challenge milestones for bonus badge points.</li>
+        <li><strong>Tier Progression:</strong> Get to Gold asap. Each tier takes longer but Bronze to Silver is fast.)
+        <li><strong>Badge Stacking:</strong> Use multiple compatible badges for compound effects.</li>
+        <li><strong>Don't Waste VC on Respec:</strong> Save VC for badge unlocks. Don't constantly respec builds.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🎓 How Badges Work in 2K26</h2>
+      <p><strong>Tier System:</strong> Bronze → Silver → Gold → HOF (Hall of Fame)</p>
+      <p><strong>Badge Levels:</strong> Each tier requires progressively more challenge completions.</p>
+      <p><strong>Stacking:</strong> Multiple badges of the same category stack (e.g., two shooting badges both boost 3PT%).</p>
+      <p><strong>Team Attributes:</strong> Some badges affect team stats when in squad play. Defensive Leader is the best example.</p>
+      <p><strong>Chart System:</strong> Each build has specific badge categories corresponding to your build archetype.</p>
+    </div>
+
+    <div class="section">
+      <h2>🔥 Underrated Badges (Hidden Gems)</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+        <div>
+          <h3 style="color: #ffd700; margin-top: 0;">Acrobat</h3>
+          <p>Layup success through contact. Game changer for drives in the paint at higher difficulties.</p>
+        </div>
+        <div>
+          <h3 style="color: #ffd700; margin-top: 0;">Bullet Passer</h3>
+          <p>Faster pass velocity. Excellent for PGs running pick and roll in Pro-Am.</p>
+        </div>
+        <div>
+          <h3 style="color: #ffd700; margin-top: 0;">Claymore</h3>
+          <p>Better shooting off catch. Underrated for role players in squad play.</p>
+        </div>
+        <div>
+          <h3 style="color: #ffd700; margin-top: 0;">Interceptor</h3>
+          <p>Better steal animations. Great for defensive grinders in Park.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showBadgeBreakdown() {
+      const badge = document.getElementById('badge-select').value;
+      const table = document.getElementById('badge-table');
+      const details = document.getElementById('badge-details');
+
+      if (!badge) {
+        table.style.display = 'none';
+        return;
+      }
+
+      const badgeData = {
+        'quick-first-step': [
+          { level: 'Bronze', effect: '+2 SPD on first step', scaling: 'Best for Guards' },
+          { level: 'Silver', effect: '+4 SPD on first step', scaling: 'Good for Wings' },
+          { level: 'Gold', effect: '+6 SPD on first step', scaling: 'Decent for Bigs' },
+          { level: 'HOF', effect: '+8 SPD on first step', scaling: 'All positions' }
+        ],
+        'dribble-gawd': [
+          { level: 'Bronze', effect: '+5 BHD animations', scaling: 'Best for Guards' },
+          { level: 'Silver', effect: '+10 BHD animations', scaling: 'Good for Wings' },
+          { level: 'Gold', effect: '+15 BHD animations', scaling: 'Limited for Bigs' },
+          { level: 'HOF', effect: '+20 BHD animations', scaling: 'All positions' }
+        ],
+        'catch-shoot': [
+          { level: 'Bronze', effect: '+3 3PT off catch', scaling: 'Best for Forwards' },
+          { level: 'Silver', effect: '+6 3PT off catch', scaling: 'Good for Guards' },
+          { level: 'Gold', effect: '+9 3PT off catch', scaling: 'Decent for Centers' },
+          { level: 'HOF', effect: '+12 3PT off catch', scaling: 'All positions' }
+        ],
+        'steady-shooter': [
+          { level: 'Bronze', effect: '-5% shot meter difficulty', scaling: 'Best for All' },
+          { level: 'Silver', effect: '-10% shot meter difficulty', scaling: 'Best for All' },
+          { level: 'Gold', effect: '-15% shot meter difficulty', scaling: 'Best for All' },
+          { level: 'HOF', effect: '-20% shot meter difficulty', scaling: 'Best for All' }
+        ],
+        'defensive-leader': [
+          { level: 'Bronze', effect: '+2 team DEF', scaling: 'Best in Squads' },
+          { level: 'Silver', effect: '+4 team DEF', scaling: 'Good in Squads' },
+          { level: 'Gold', effect: '+6 team DEF', scaling: 'Excellent in Squads' },
+          { level: 'HOF', effect: '+8 team DEF', scaling: 'Broken in Squads' }
+        ]
+      };
+
+      details.innerHTML = badgeData[badge].map(row => 
+        `<tr>
+          <td style="padding: 12px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">${row.level}</td>
+          <td style="padding: 12px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">${row.effect}</td>
+          <td style="padding: 12px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">${row.scaling}</td>
+        </tr>`
+      ).join('');
+
+      table.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

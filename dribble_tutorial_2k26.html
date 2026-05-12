@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBA 2K26 Dribble Tutorial</title>  <link rel="stylesheet" href="theme.css">  <style>
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: 
+                  url('https://via.placeholder.com/1920x1080'),
+                  radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, rgba(7, 7, 10, 0.85) 0%, rgba(18, 19, 26, 0.85) 40%, rgba(7, 7, 10, 0.85) 100%);
+      background-size: cover, auto, auto, auto;
+      background-position: center, 0 0, 0 0, 0 0;
+      background-attachment: fixed;
+      color: #f2ece4;
+      min-height: 100vh;
+      overflow-x: hidden;
+      animation: bgPulse 10s ease infinite alternate;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      animation: dropIn 0.9s ease forwards;
+      opacity: 0;
+    }
+    header::before {
+      content: 'VIP';
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      border: 2px solid rgba(17, 17, 17, 0.5);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #111;
+      background: rgba(255, 255, 255, 0.85);
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.18), transparent 40%);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    main {
+      padding: 32px 24px 48px;
+      max-width: 1000px;
+      margin: -40px auto 0;
+      z-index: 1;
+      position: relative;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.4s forwards;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      letter-spacing: 0.03em;
+      margin: 0 0 12px;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    }
+    h2 {
+      color: #f8e9a1;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    h3 {
+      color: #fbe8a6;
+    }
+    .section-card {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 28px;
+      margin: 24px 0;
+      padding: 32px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.33);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeInUp 0.9s ease forwards;
+      animation-delay: 0.6s;
+    }
+    .section-card:nth-of-type(2) {
+      animation-delay: 0.8s;
+    }
+    .section-card:nth-of-type(3) {
+      animation-delay: 1s;
+    }
+    .section-card:nth-of-type(4) {
+      animation-delay: 1.2s;
+    }
+    .section-card p, .section-card li, .section-card label {
+      line-height: 1.8;
+    }
+    .toggle-button {
+      margin: 10px 10px 0 0;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffe066, #d4af37);
+      color: #111;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px rgba(218, 165, 32, 0.28);
+    }
+    .toggle-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 24px rgba(218, 165, 32, 0.38);
+    }
+    .hidden { display: none; }
+    label { display: block; margin: 10px 0 4px; }
+    .quiz-answer { margin: 14px 0 20px; }
+    .quiz-result { margin-top: 18px; padding: 16px; border-radius: 16px; font-weight: 700; }
+    .correct { background: rgba(56, 146, 93, 0.18); color: #cbe7d2; }
+    .incorrect { background: rgba(188, 73, 81, 0.18); color: #f3c5c9; }
+    .checklist input { margin-right: 10px; accent-color: #d4af37; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-top: 18px; }
+    .video-card {
+      display: block;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+    .video-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 215, 0, 0.14);
+      box-shadow: 0 18px 30px rgba(255, 215, 0, 0.14);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 0;
+    }
+    .filter-bar select,
+    .build-creator select,
+    .build-creator button {
+      appearance: none;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f2ece4;
+      min-width: 150px;
+      font-weight: 700;
+    }
+    .build-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.16);
+      border-radius: 22px;
+      padding: 22px;
+      margin-top: 18px;
+    }
+    .build-item h3 {
+      margin: 0 0 10px;
+    }
+    .build-item p {
+      margin: 0;
+      line-height: 1.8;
+    }
+    .section-grid {
+      display: grid;
+      gap: 18px;
+    }
+    .section-grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .build-creator {
+      margin-top: 20px;
+    }
+    .build-result {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+    }
+    .meta-label {
+      display: inline-block;
+      margin-top: 10px;
+      color: #f8e9a1;
+      font-size: 0.95rem;
+    }
+    .badge-tier {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .badge-tier span {
+      background: rgba(255, 215, 0, 0.12);
+      color: #f2ece4;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .section-card ul {
+      margin: 12px 0 0 18px;
+    }
+    .section-card ul li {
+      margin-bottom: 8px;
+    }
+    .section-card h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 215, 0, 0.14);
+      color: #fff;
+    }
+    .note-box {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #d4af37;
+      border-radius: 16px;
+      margin-top: 16px;
+    }
+    .note-box strong { color: #f8e9a1; }
+    .video-grid a { min-height: 72px; }
+    .small-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,215,0,0.14);
+      line-height: 1.7;
+    }
+    .small-card h4 { margin-top: 0; }
+    .small-card p { margin: 0; }
+    .quote {font-style: italic; color: #e5d9a9;}
+    .video-card {min-height: 90px;}
+    .build-creator label { margin-top: 14px; }
+
+    .vip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bgPulse {
+      from { background-position: top left, bottom right, center; }
+      to { background-position: calc(100% - 10px) 0, 0 calc(100% - 10px), center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NBA 2K26 Royal Dribble Experience</h1>
+    <p>Step into an elevated VIP dribble guide with premium moves, exclusive tips, and curated practice routines.</p>
+    <div class="vip-badge">Royal Court Edition</div>
+  </header>
+  <main>
+    <div class="section-card">
+      <h2>Intro</h2>
+      <p>Welcome to the NBA 2K26 Royal Dribble Experience. This guide helps you master crisp handles, move combos, and practice routines for faster in-game decision-making. Start here to build confidence with your dribble game and learn the core principles behind every successful attack.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>Interactive Sections</h2>
+      <button class="toggle-button" onclick="toggle('basics')">Basics</button>
+      <button class="toggle-button" onclick="toggle('controls')">Controls</button>
+      <button class="toggle-button" onclick="toggle('badges')">Badges</button>
+      <button class="toggle-button" onclick="toggle('combos')">Combos</button>
+      <div id="basics" class="hidden">
+        <h3>Basics</h3>
+        <p>Dribble moves in 2K26 are all about timing and spacing. Start with small size-ups to force a defender to react, then attack the opening.</p>
+      </div>
+      <div id="controls" class="hidden">
+        <h3>Controls</h3>
+        <p>Right stick dribbles, R2 / RT sprint, and L2 / LT precision modifier are your main tools. Combine them carefully for blow-bys and stepbacks.</p>
+      </div>
+      <div id="badges" class="hidden">
+        <h3>Badges</h3>
+        <p>Quick First Step, Handles for Days, Tight Handles, and Ankle Breaker are core for a dribble creator. Add Space Creator when your goal is separation.</p>
+      </div>
+      <div id="combos" class="hidden">
+        <h3>Combo Idea</h3>
+        <p>Size-up → Cross → Drive is one of the simplest high-success combos. Use the defense’s momentum and then attack the lane quickly.</p>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Practice Checklist</h2>
+      <div class="checklist">
+        <label><input type="checkbox">Run size-ups until the defender commits</label>
+        <label><input type="checkbox">Use a quick first step out of a size-up</label>
+        <label><input type="checkbox">Try a hesitation into speed boost</label>
+        <label><input type="checkbox">Finish with a stepback jumper or drive to the rim</label>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>Move Builder</h2>
+      <label for="move1">Step 1</label>
+      <select id="move1">
+        <option value="size-up">Size-up</option>
+        <option value="hesitation">Hesitation</option>
+        <option value="behind-the-back">Behind-the-back</option>
+      </select>
+
+      <label for="move2">Step 2</label>
+      <select id="move2">
+        <option value="crossover">Crossover</option>
+        <option value="spin">Spin</option>
+        <option value="speed-boost">Speed Boost</option>
+      </select>
+
+      <label for="move3">Finish</label>
+      <select id="move3">
+        <option value="pull-up">Pull-up Jumper</option>
+        <option value="drive">Drive to the rim</option>
+        <option value="stepback">Stepback</option>
+      </select>
+
+      <button class="toggle-button" onclick="buildCombo()">Show Recommended Combo</button>
+      <p id="comboResult"></p>
+    </div>
+
+    <div class="section-card">
+      <h2>Quiz</h2>
+      <div class="quiz-answer">
+        <strong>1.</strong> Which badge helps reduce energy loss while dribbling?
+        <label><input type="radio" name="q1" value="A"> Quick First Step</label>
+        <label><input type="radio" name="q1" value="B"> Handles for Days</label>
+        <label><input type="radio" name="q1" value="C"> Ankle Breaker</label>
+      </div>
+      <div class="quiz-answer">
+        <strong>2.</strong> What is the best move if the defender is overplaying inside?
+        <label><input type="radio" name="q2" value="A"> Bail out with a stepback</label>
+        <label><input type="radio" name="q2" value="B"> Keep dribbling in place</label>
+        <label><input type="radio" name="q2" value="C"> Speed boost directly into traffic</label>
+      </div>
+      <button class="toggle-button" onclick="gradeQuiz()">Check Answers</button>
+      <div id="quizFeedback"></div>
+    </div>
+
+    <div class="section-card">
+      <h2>Quick Tips</h2>
+      <ul>
+        <li>Use the right stick for quick direction changes.</li>
+        <li>Keep the ball handler moving to break down the defense.</li>
+        <li>Pass when the defense collapses.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h2>Popular Dribble Move Videos</h2>
+      <p>Tap each move to open a current NBA 2K26 dribble tutorial or gameplay example.</p>
+      <div class="video-grid">
+        <a class="video-card" href="https://www.youtube.com/results?search_query=NBA+2K26+size+up+dribble+tutorial" target="_blank" rel="noopener">Size-Up</a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=NBA+2K26+hesitation+move+tutorial" target="_blank" rel="noopener">Hesitation</a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=NBA+2K26+crossover+dribble+tutorial" target="_blank" rel="noopener">Crossover</a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=NBA+2K26+behind+the+back+dribble+tutorial" target="_blank" rel="noopener">Behind-the-back</a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=NBA+2K26+speed+boost+tutorial" target="_blank" rel="noopener">Speed Boost</a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=NBA+2K26+spin+move+tutorial" target="_blank" rel="noopener">Spin Move</a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=NBA+2K26+stepback+tutorial" target="_blank" rel="noopener">Stepback</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggle(id) {
+      const element = document.getElementById(id);
+      element.classList.toggle('hidden');
+    }
+
+    function showSection(id) {
+      const element = document.getElementById(id);
+      if (element && element.classList.contains('hidden')) {
+        element.classList.remove('hidden');
+      }
+    }
+
+    function buildCombo() {
+      const move1 = document.getElementById('move1').value;
+      const move2 = document.getElementById('move2').value;
+      const move3 = document.getElementById('move3').value;
+      const results = {
+        'size-up': 'Start with a size-up to shift the defender.',
+        'hesitation': 'Hesitate to freeze the defender.',
+        'behind-the-back': 'Use behind-the-back to protect the ball while changing direction.',
+        'crossover': 'Follow with a crossover to attack the open side.',
+        'spin': 'Spin through the lane and avoid the challenge.',
+        'speed-boost': 'Explode into speed boost to beat the closeout.',
+        'pull-up': 'Finish with a quick pull-up jumper.',
+        'drive': 'Drive hard to the rim for a lane attack.',
+        'stepback': 'Step back to create space for an open shot.'
+      };
+      document.getElementById('comboResult').textContent = `${results[move1]} ${results[move2]} ${results[move3]}`;
+    }
+
+    function gradeQuiz() {
+      const answers = {
+        q1: 'B',
+        q2: 'A'
+      };
+      const feedback = [];
+      ['q1', 'q2'].forEach((id) => {
+        const selected = document.querySelector(`input[name="${id}"]:checked`);
+        if (!selected) {
+          feedback.push(`<div class="quiz-result incorrect">Question ${id.slice(1)}: No answer selected.</div>`);
+          return;
+        }
+        if (selected.value === answers[id]) {
+          feedback.push(`<div class="quiz-result correct">Question ${id.slice(1)}: Correct!</div>`);
+        } else {
+          feedback.push(`<div class="quiz-result incorrect">Question ${id.slice(1)}: Incorrect. Try again.</div>`);
+        }
+      });
+      document.getElementById('quizFeedback').innerHTML = feedback.join('');
+    }
+
+    window.addEventListener('load', () => {
+      showSection('basics');
+    });
+  </script>
+</body>
+</html>

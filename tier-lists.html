@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tier Lists - NBA 2K26 Elite Hub</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, rgba(249, 215, 25, 0.16), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.12), transparent 25%),
+                  linear-gradient(180deg, #07070a 0%, #12131a 40%, #07070a 100%);
+      color: #f2ece4;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.98), rgba(218, 165, 32, 0.96));
+      color: #111;
+      padding: 32px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    nav {
+      background: rgba(12, 9, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 0;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      color: #f8e9a1;
+      text-decoration: none;
+      padding: 16px 20px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { background: rgba(255, 215, 0, 0.12); }
+    main { padding: 32px 24px; max-width: 1200px; margin: 0 auto; }
+    .section {
+      background: rgba(12, 9, 25, 0.94);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .section h2 { color: #ffd700; margin-top: 0; }
+    .tier-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: start;
+    }
+    .tier-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: white;
+    }
+    .tier-s { background: linear-gradient(135deg, #ff3333, #cc0000); }
+    .tier-a { background: linear-gradient(135deg, #ffd700, #ffb700); }
+    .tier-b { background: linear-gradient(135deg, #64c8ff, #3a9fe8); }
+    .tier-c { background: linear-gradient(135deg, #999, #666); }
+    .tier-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .tier-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      transition: all 0.2s ease;
+      font-weight: 600;
+    }
+    .tier-item:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.25);
+    }
+    .tier-item-label { color: #ffd700; }
+    .tier-item-desc { font-size: 0.8rem; opacity: 0.8; margin-top: 4px; }
+    footer {
+      background: rgba(12, 9, 25, 0.95);
+      border-top: 1px solid rgba(255, 215, 0, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 60px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏆 Tier Lists</h1>
+    <p>Builds, badges, and animations ranked S to B tier. What's actually worth it.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="builds.html">🧬 Builds</a>
+    <a href="animations.html">🎮 Animations</a>
+    <a href="badges.html">🛡️ Badges</a>
+    <a href="game-modes.html">🎯 Game Modes</a>
+    <a href="tips.html">🧠 Tips & Tricks</a>
+    <a href="tier-lists.html" style="border-bottom: 2px solid #ffd700;">🏆 Tier Lists</a>
+    <a href="beginner.html">👶 Beginner Guide</a>
+    <a href="meta.html">🔥 Meta Updates</a>
+    <a href="community.html">🌎 Community</a>
+  </nav>
+
+  <main>
+    <div class="section">
+      <h2>🧬 Best Archetypes Tier List</h2>
+      <p>Current meta. Season 3 rankings (Updated Weekly).</p>
+      
+      <div class="tier-row">
+        <div class="tier-label tier-s">S</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">3-Ball Guard</div>
+            <div class="tier-item-desc">Elite shooter, meta starter</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Paint Beast</div>
+            <div class="tier-item-desc">Unstoppable finisher</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Two-Way Slasher</div>
+            <div class="tier-item-desc">Balanced threat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-a">A</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Stretch Five</div>
+            <div class="tier-item-desc">Floor spacer center</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Playmaker Point</div>
+            <div class="tier-item-desc">Facilitator, setup machine</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Two-Way Forward</div>
+            <div class="tier-item-desc">Defensive lock</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Rim Protector</div>
+            <div class="tier-item-desc">Elite defense, blocks</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-b">B</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Mid-Range Scorer</div>
+            <div class="tier-item-desc">Limited in modern meta</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Post Scorer</div>
+            <div class="tier-item-desc">Niche usage only</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Hybrid Shooter</div>
+            <div class="tier-item-desc">Jack of all trades</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🛡️ Badges Tier List</h2>
+      <p>Which badges actually matter. Complete ranking.</p>
+      
+      <div class="tier-row">
+        <div class="tier-label tier-s">S</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Quick First Step</div>
+            <div class="tier-item-desc">Explosion off dribble</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Catch & Shoot</div>
+            <div class="tier-item-desc">Shooting off catch</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Defensive Leader</div>
+            <div class="tier-item-desc">Team defense boost</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Steady Shooter</div>
+            <div class="tier-item-desc">Meter consistency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-a">A</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Handles for Days</div>
+            <div class="tier-item-desc">Energy retention</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Space Creator</div>
+            <div class="tier-item-desc">Separation boost</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Gold Poster</div>
+            <div class="tier-item-desc">Dunk animations</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Ankle Breaker</div>
+            <div class="tier-item-desc">Ball handler move</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-b">B</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Stop & Go</div>
+            <div class="tier-item-desc">Stopping mechanics</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Showtime</div>
+            <div class="tier-item-desc">Pass assist boost</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎮 Jump Shot Animation Tier List</h2>
+      <p>Which releases are worth grinding.</p>
+      
+      <div class="tier-row">
+        <div class="tier-label tier-s">S</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Base 98</div>
+            <div class="tier-item-desc">Fastest, most reliable</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Base 11</div>
+            <div class="tier-item-desc">Smooth, consistent</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-a">A</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Vince Carter</div>
+            <div class="tier-item-desc">Arc is beautiful</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Steph Curry</div>
+            <div class="tier-item-desc">Quick but hard</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Ray Allen</div>
+            <div class="tier-item-desc">Midrange specialist</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-b">B</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Kyrie Irving</div>
+            <div class="tier-item-desc">Medium speed</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Kobe Bryant</div>
+            <div class="tier-item-desc">Slow, unique</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎯 Dribble Package Tier List</h2>
+      
+      <div class="tier-row">
+        <div class="tier-label tier-s">S</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Jamal Murray</div>
+            <div class="tier-item-desc">Fast, clean combos</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Kyrie Irving</div>
+            <div class="tier-item-desc">Elite ankle breaker</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Jamal Murray 2</div>
+            <div class="tier-item-desc">Fastest dribbles</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-row">
+        <div class="tier-label tier-a">A</div>
+        <div class="tier-items">
+          <div class="tier-item">
+            <div class="tier-item-label">Anthony Edwards</div>
+            <div class="tier-item-desc">Aggressive, quick</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item-label">Donovan Mitchell</div>
+            <div class="tier-item-desc">Smooth, reliable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>💡 Legend Tier Explanation</h2>
+      <p><strong style="color: #ffd700;">S-Tier:</strong> Broken, meta, must-have. These are game-changing. If you're new, start here.</p>
+      <p><strong style="color: #f8e9a1;">A-Tier:</strong> Very good, competitive. Can win with these. Second priority after S-tier.</p>
+      <p><strong style="color: #64c8ff;">B-Tier:</strong> Decent but outclassed. Niche usage. Not recommended for meta grinding.</p>
+      <p><strong style="color: #999;">C-Tier:</strong> Weak, rarely used. Avoid unless you have a specific reason.</p>
+    </div>
+
+    <div class="section">
+      <h2>📊 Build Comparison Chart</h2>
+      <table style="width: 100%; text-align: left; border-collapse: collapse; font-size: 0.95rem;">
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <th style="padding: 12px; color: #ffd700;">Build</th>
+          <th style="padding: 12px; color: #ffd700;">Skill Cap</th>
+          <th style="padding: 12px; color: #ffd700;">Learning Curve</th>
+          <th style="padding: 12px; color: #ffd700;">Meta Viability</th>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">3-Ball Guard</td>
+          <td style="padding: 12px;">Very High</td>
+          <td style="padding: 12px;">Moderate</td>
+          <td style="padding: 12px;">S-Tier</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Paint Beast</td>
+          <td style="padding: 12px;">Low-Medium</td>
+          <td style="padding: 12px;">Easy</td>
+          <td style="padding: 12px;">S-Tier</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Two-Way Slasher</td>
+          <td style="padding: 12px;">High</td>
+          <td style="padding: 12px;">Moderate</td>
+          <td style="padding: 12px;">S-Tier</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255, 215, 0, 0.18);">
+          <td style="padding: 12px;">Playmaker Point</td>
+          <td style="padding: 12px;">Very High</td>
+          <td style="padding: 12px;">Hard</td>
+          <td style="padding: 12px;">A-Tier</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px;">Mid-Range Scorer</td>
+          <td style="padding: 12px;">Medium</td>
+          <td style="padding: 12px;">Easy</td>
+          <td style="padding: 12px;">B-Tier</td>
+        </tr>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NBA 2K26 Elite Hub. Not affiliated with 2K or NBA. All rights reserved.</p>
+  </footer>
+</body>
+</html>
